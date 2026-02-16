@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classes | IRONCORE Fitness</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        iron: {
+                            black: '#09090b',
+                            dark: '#18181b',
+                            gray: '#27272a',
+                            neon: '#ccff00', // Volt / Neon Yellow
+                            white: '#fafafa'
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['"Oswald"', 'sans-serif'],
+                        body: ['"Roboto"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #09090b; color: #fafafa; font-family: 'Roboto', sans-serif; overflow-x: hidden; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Oswald', sans-serif; text-transform: uppercase; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #09090b; }
+        ::-webkit-scrollbar-thumb { background: #ccff00; }
+
+        /* Neon Glow Utility */
+        .glow-text { text-shadow: 0 0 10px rgba(204, 255, 0, 0.7); }
+        .glow-box { box-shadow: 0 0 20px rgba(204, 255, 0, 0.2); }
+        .glow-box:hover { box-shadow: 0 0 30px rgba(204, 255, 0, 0.5); }
+
+        /* Image Overlay */
+        .img-overlay { position: relative; }
+        .img-overlay::after {
+            content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(9,9,11,1) 0%, rgba(9,9,11,0.2) 100%);
+        }
+        
+        /* Clip Path */
+        .clip-edge { clip-path: polygon(0 0, 100% 0, 95% 100%, 0% 100%); }
+
+        /* Filter Button Active State */
+        .filter-btn.active { background-color: #ccff00; color: #09090b; border-color: #ccff00; }
+
+        /* Modal Animation */
+        #class-modal { transition: opacity 0.3s ease, visibility 0.3s ease; }
+        #class-modal.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+        #class-modal.flex { opacity: 1; visibility: visible; pointer-events: auto; }
+        
+        /* Toast */
+        #toast { transition: transform 0.3s ease, opacity 0.3s ease; transform: translateY(100%); opacity: 0; }
+        #toast.show { transform: translateY(0); opacity: 1; }
+    </style>
+</head>
+<body class="selection:bg-iron-neon selection:text-iron-black relative">
+
+    <nav id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300 bg-iron-black shadow-lg border-b border-white/5 py-2">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <a href="index.html" class="text-3xl font-heading font-bold tracking-wider flex items-center gap-2">
+                <i class="fa-solid fa-dumbbell text-iron-neon"></i>
+                IRON<span class="text-iron-neon">CORE</span>
+            </a>
+
+            <ul class="hidden lg:flex items-center gap-8 font-heading tracking-wider text-lg">
+                <li><a href="index.html" class="hover:text-iron-neon transition-colors">HOME</a></li>
+                <li><a href="about.html" class="hover:text-iron-neon transition-colors">ABOUT</a></li>
+                <li><a href="classes.html" class="text-iron-neon border-b-2 border-iron-neon pb-1">CLASSES</a></li>
+                <li><a href="trainers.html" class="hover:text-iron-neon transition-colors">TRAINERS</a></li>
+                <li><a href="schedule.html" class="hover:text-iron-neon transition-colors">SCHEDULE</a></li>
+                <li><a href="membership.html" class="hover:text-iron-neon transition-colors">PRICING</a></li>
+                <li><a href="tools.html" class="hover:text-iron-neon transition-colors">TOOLS</a></li>
+            </ul>
+
+            <div class="flex items-center gap-6">
+                <a href="contact.html" class="hidden md:block bg-iron-neon text-iron-black font-heading px-6 py-2 text-lg font-bold hover:bg-white transition-colors clip-edge">
+                    JOIN NOW
+                </a>
+                <button id="mobile-menu-btn" class="lg:hidden text-iron-neon text-3xl">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-iron-dark border-b border-iron-neon/20 flex-col items-center py-6 gap-4 font-heading text-xl shadow-2xl">
+            <a href="index.html" class="hover:text-iron-neon">HOME</a>
+            <a href="about.html" class="hover:text-iron-neon">ABOUT</a>
+            <a href="classes.html" class="text-iron-neon">CLASSES</a>
+            <a href="trainers.html" class="hover:text-iron-neon">TRAINERS</a>
+            <a href="schedule.html" class="hover:text-iron-neon">SCHEDULE</a>
+            <a href="membership.html" class="hover:text-iron-neon">PRICING</a>
+            <a href="tools.html" class="hover:text-iron-neon">TOOLS</a>
+            <a href="contact.html" class="bg-iron-neon text-iron-black px-8 py-3 mt-4">JOIN NOW</a>
+        </div>
+    </nav>
+
+    <header class="relative pt-32 pb-24 px-6 bg-iron-black text-center border-b border-white/5 img-overlay">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?q=80&w=2070" class="w-full h-full object-cover opacity-30 grayscale">
+        </div>
+        <div class="max-w-4xl mx-auto relative z-10 pt-10">
+            <span class="text-iron-neon font-heading tracking-[0.3em] text-sm md:text-xl mb-4 block"><i class="fa-solid fa-fire-flame-curved mr-2"></i> THE FORGE</span>
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-heading font-bold uppercase mb-6">
+                CHOOSE YOUR <span class="text-transparent bg-clip-text bg-gradient-to-r from-iron-neon to-white">WEAPON</span>
+            </h1>
+            <p class="text-gray-400 font-body text-lg md:text-xl max-w-2xl mx-auto">
+                From high-intensity fat burning to heavy compound lifting. Find the program that aligns with your goals and book your slot.
+            </p>
+        </div>
+    </header>
+
+    <section class="py-8 bg-iron-dark sticky top-[72px] z-40 border-b border-white/10 shadow-lg">
+        <div class="max-w-7xl mx-auto px-6 flex flex-wrap justify-center gap-4">
+            <button onclick="filterClasses('all')" class="filter-btn active border border-iron-gray text-white px-6 py-2 font-heading tracking-wider hover:border-iron-neon transition-colors text-sm md:text-base">ALL CLASSES</button>
+            <button onclick="filterClasses('strength')" class="filter-btn border border-iron-gray text-white px-6 py-2 font-heading tracking-wider hover:border-iron-neon transition-colors text-sm md:text-base">STRENGTH & POWER</button>
+            <button onclick="filterClasses('cardio')" class="filter-btn border border-iron-gray text-white px-6 py-2 font-heading tracking-wider hover:border-iron-neon transition-colors text-sm md:text-base">HIIT & CARDIO</button>
+            <button onclick="filterClasses('recovery')" class="filter-btn border border-iron-gray text-white px-6 py-2 font-heading tracking-wider hover:border-iron-neon transition-colors text-sm md:text-base">MIND & RECOVERY</button>
+        </div>
+    </section>
+
+    <section class="py-24 bg-iron-black">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="class-grid">
+            </div>
+    </section>
+
+    <section class="py-24 bg-iron-neon text-iron-black clip-edge my-12">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center gap-12">
+            <div class="md:w-1/2">
+                <img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?q=80&w=800" alt="HIIT Class" class="w-full h-[400px] object-cover border-4 border-black shadow-[20px_20px_0px_0px_rgba(0,0,0,1)]">
+            </div>
+            <div class="md:w-1/2">
+                <div class="inline-block bg-black text-iron-neon px-4 py-1 font-heading font-bold tracking-widest text-sm mb-4">DHAKA'S TOUGHEST BOOTCAMP</div>
+                <h2 class="text-5xl md:text-6xl font-heading font-bold mb-6 uppercase">IRON HIIT <br>PROTOCOL</h2>
+                <p class="font-body text-lg mb-6 font-medium">
+                    Our signature 45-minute high-intensity interval training class. We combine assault bikes, kettlebells, and plyometrics to melt fat and build cardiovascular endurance.
+                </p>
+                <ul class="space-y-2 mb-8 font-body font-bold">
+                    <li><i class="fa-solid fa-fire text-black mr-2"></i> Burn up to 800 Calories</li>
+                    <li><i class="fa-solid fa-heart-pulse text-black mr-2"></i> Maximize VO2 Max</li>
+                    <li><i class="fa-solid fa-droplet text-black mr-2"></i> Intense Afterburn Effect (EPOC)</li>
+                </ul>
+                <a href="schedule.html" class="bg-black text-white px-8 py-4 font-heading text-xl font-bold hover:bg-iron-gray transition-colors inline-block">VIEW HIIT SCHEDULE</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-iron-dark border-y border-white/5">
+        <div class="max-w-5xl mx-auto px-6 text-center">
+            <h2 class="text-3xl font-heading font-bold mb-12">UNDERSTANDING OUR <span class="text-iron-neon">INTENSITY LEVELS</span></h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-iron-black p-8 border border-iron-gray">
+                    <div class="flex justify-center text-iron-neon mb-4">
+                        <i class="fa-solid fa-bolt"></i><i class="fa-solid fa-bolt text-iron-gray"></i><i class="fa-solid fa-bolt text-iron-gray"></i>
+                    </div>
+                    <h3 class="font-heading text-xl text-white mb-2">BEGINNER (L1)</h3>
+                    <p class="text-gray-400 text-sm">Focus on form, mobility, and basic endurance. Perfect if you are just starting out.</p>
+                </div>
+                <div class="bg-iron-black p-8 border border-iron-neon glow-box">
+                    <div class="flex justify-center text-iron-neon mb-4">
+                        <i class="fa-solid fa-bolt"></i><i class="fa-solid fa-bolt"></i><i class="fa-solid fa-bolt text-iron-gray"></i>
+                    </div>
+                    <h3 class="font-heading text-xl text-white mb-2">INTERMEDIATE (L2)</h3>
+                    <p class="text-gray-400 text-sm">Pushes your limits. Requires a basic foundation of strength and cardiovascular health.</p>
+                </div>
+                <div class="bg-iron-black p-8 border border-red-500 hover:shadow-[0_0_20px_rgba(239,68,68,0.3)] transition-shadow">
+                    <div class="flex justify-center text-red-500 mb-4">
+                        <i class="fa-solid fa-bolt"></i><i class="fa-solid fa-bolt"></i><i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 class="font-heading text-xl text-white mb-2">ADVANCED (L3)</h3>
+                    <p class="text-gray-400 text-sm">Extreme exertion. Heavy lifting and maximum heart rate zones. Not for the faint-hearted.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-[url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2070')] bg-cover bg-fixed bg-center relative">
+        <div class="absolute inset-0 bg-iron-black/90"></div>
+        <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+            <h3 class="text-iron-neon tracking-widest mb-2">PREFER 1-ON-1?</h3>
+            <h2 class="text-5xl font-heading font-bold text-white mb-6">ELITE PERSONAL <span class="text-gray-500">TRAINING</span></h2>
+            <p class="text-gray-300 text-lg mb-8 font-body">
+                Group classes aren't for everyone. If you have specific bodybuilding, powerlifting, or rehabilitation goals, our certified PTs will build a custom protocol just for you.
+            </p>
+            <a href="trainers.html" class="border-2 border-iron-neon text-iron-neon font-heading px-10 py-4 text-xl font-bold hover:bg-iron-neon hover:text-black transition-colors inline-block clip-edge">
+                MEET THE COACHES
+            </a>
+        </div>
+    </section>
+
+    <section class="py-24 bg-iron-dark">
+        <div class="max-w-3xl mx-auto px-6">
+            <h2 class="text-4xl font-heading font-bold mb-12 text-center text-white">CLASS <span class="text-iron-neon">FAQ</span></h2>
+            
+            <div class="space-y-4">
+                <div class="border border-iron-gray bg-iron-black p-6">
+                    <h3 class="font-heading text-xl font-bold text-white mb-2">Do I need to book in advance?</h3>
+                    <p class="text-gray-400 font-body text-sm leading-relaxed">
+                        Yes. To maintain our crowd control policy, all classes must be booked via our website or mobile app at least 2 hours prior to start time.
+                    </p>
+                </div>
+                <div class="border border-iron-gray bg-iron-black p-6">
+                    <h3 class="font-heading text-xl font-bold text-white mb-2">Are classes included in the basic membership?</h3>
+                    <p class="text-gray-400 font-body text-sm leading-relaxed">
+                        Yoga and Spin classes are included in the Basic tier. Premium classes like IRON HIIT and Powerlifting require the IRON PRO membership.
+                    </p>
+                </div>
+                <div class="border border-iron-gray bg-iron-black p-6">
+                    <h3 class="font-heading text-xl font-bold text-white mb-2">What if I've never lifted weights before?</h3>
+                    <p class="text-gray-400 font-body text-sm leading-relaxed">
+                        We highly recommend starting with our "Fundamentals" sessions or booking a few sessions with a PT before joining advanced strength classes to ensure your form is safe.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-iron-black text-center border-t border-iron-gray">
+        <div class="max-w-2xl mx-auto px-6">
+            <h2 class="text-3xl font-heading font-bold text-white mb-4">READY TO COMMIT?</h2>
+            <p class="text-gray-400 mb-8 font-body">Check our full weekly timetable and plan your domination.</p>
+            <a href="schedule.html" class="bg-white text-black font-heading px-10 py-3 text-lg font-bold hover:bg-iron-neon transition-colors clip-edge">
+                VIEW TIMETABLE
+            </a>
+        </div>
+    </section>
+
+    <footer class="bg-iron-black border-t border-white/10 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+            <div>
+                <a href="index.html" class="text-3xl font-heading font-bold tracking-wider flex items-center gap-2 mb-6">
+                    <i class="fa-solid fa-dumbbell text-iron-neon"></i>
+                    IRON<span class="text-iron-neon">CORE</span>
+                </a>
+                <p class="text-gray-400 font-body text-sm mb-6">
+                    Dhaka's premium hardcore fitness facility. We build bodies, discipline, and strong minds. 
+                </p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 bg-iron-dark flex items-center justify-center text-iron-neon hover:bg-iron-neon hover:text-black transition"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 bg-iron-dark flex items-center justify-center text-iron-neon hover:bg-iron-neon hover:text-black transition"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-10 h-10 bg-iron-dark flex items-center justify-center text-iron-neon hover:bg-iron-neon hover:text-black transition"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="text-white font-heading text-xl mb-6 uppercase">Quick Links</h4>
+                <ul class="space-y-3 text-gray-400 font-body text-sm">
+                    <li><a href="about.html" class="hover:text-iron-neon transition">About Us</a></li>
+                    <li><a href="classes.html" class="text-iron-neon transition">Class Schedule</a></li>
+                    <li><a href="trainers.html" class="hover:text-iron-neon transition">Our Trainers</a></li>
+                    <li><a href="membership.html" class="hover:text-iron-neon transition">Pricing & Plans</a></li>
+                    <li><a href="tools.html" class="hover:text-iron-neon transition">BMI Calculator</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-white font-heading text-xl mb-6 uppercase">Find Us</h4>
+                <ul class="space-y-4 text-gray-400 font-body text-sm">
+                    <li class="flex gap-3">
+                        <i class="fa-solid fa-location-dot text-iron-neon mt-1"></i>
+                        <span>House 42, Road 11, Block F<br>Banani, Dhaka 1213</span>
+                    </li>
+                    <li class="flex gap-3 items-center">
+                        <i class="fa-solid fa-phone text-iron-neon"></i>
+                        <span>+880 1711 223344</span>
+                    </li>
+                    <li class="flex gap-3 items-center">
+                        <i class="fa-solid fa-envelope text-iron-neon"></i>
+                        <span>join@ironcore.com.bd</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-white font-heading text-xl mb-6 uppercase">Newsletter</h4>
+                <p class="text-gray-400 font-body text-sm mb-4">Subscribe for workout tips and special offers.</p>
+                <form class="flex" onsubmit="event.preventDefault(); alert('Subscribed successfully!');">
+                    <input type="email" required placeholder="Email Address" class="bg-iron-dark border border-iron-gray p-3 text-white outline-none w-full focus:border-iron-neon text-sm">
+                    <button type="submit" class="bg-iron-neon text-iron-black px-4 font-heading font-bold hover:bg-white transition"><i class="fa-solid fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="border-t border-white/10 pt-8 text-center text-gray-500 font-body text-xs">
+            <p>&copy; 2026 IRONCORE Fitness Bangladesh. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <div id="class-modal" class="hidden fixed inset-0 z-[60] bg-black/90 flex items-center justify-center p-4">
+        <div class="bg-iron-dark border border-iron-gray w-full max-w-4xl relative flex flex-col md:flex-row h-[90vh] md:h-auto overflow-hidden">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-white hover:text-iron-neon z-20 text-3xl"><i class="fa-solid fa-xmark"></i></button>
+            
+            <div class="md:w-1/2 relative h-64 md:h-auto">
+                <img id="modal-img" src="" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-iron-black to-transparent md:bg-gradient-to-r md:from-transparent md:to-iron-dark"></div>
+            </div>
+            
+            <div class="md:w-1/2 p-8 overflow-y-auto">
+                <span id="modal-badge" class="bg-iron-neon text-iron-black text-xs font-bold px-2 py-1 mb-2 inline-block font-heading">CATEGORY</span>
+                <h3 id="modal-title" class="text-3xl font-heading font-bold text-white mb-2">Class Title</h3>
+                
+                <div class="flex gap-4 text-sm font-body text-gray-400 mb-6 border-b border-white/10 pb-4">
+                    <span id="modal-duration"><i class="fa-regular fa-clock text-iron-neon mr-1"></i> 60 Min</span>
+                    <span id="modal-level"><i class="fa-solid fa-bolt text-iron-neon mr-1"></i> Level</span>
+                </div>
+                
+                <p id="modal-desc" class="text-gray-300 font-body text-sm mb-6 leading-relaxed">Description...</p>
+                
+                <h4 class="font-heading text-xl text-white mb-4">BOOK YOUR SLOT</h4>
+                <form id="booking-form" onsubmit="handleBooking(event)" class="space-y-4">
+                    <input type="hidden" id="modal-class-input">
+                    <input type="text" required placeholder="Full Name" class="w-full bg-iron-black border border-iron-gray p-3 text-white focus:border-iron-neon outline-none text-sm font-body">
+                    <input type="tel" required placeholder="Phone Number" class="w-full bg-iron-black border border-iron-gray p-3 text-white focus:border-iron-neon outline-none text-sm font-body">
+                    <select required class="w-full bg-iron-black border border-iron-gray p-3 text-white focus:border-iron-neon outline-none text-sm font-body cursor-pointer">
+                        <option value="" disabled selected>Select Date</option>
+                        <option>Today - Evening Slot</option>
+                        <option>Tomorrow - Morning Slot</option>
+                        <option>Tomorrow - Evening Slot</option>
+                    </select>
+                    <button type="submit" class="w-full bg-iron-neon text-iron-black py-4 font-heading font-bold hover:bg-white transition-colors mt-2 text-lg">
+                        CONFIRM BOOKING
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="fixed bottom-6 right-6 bg-iron-neon text-iron-black p-4 font-heading font-bold z-[70] shadow-2xl flex items-center gap-3">
+        <i class="fa-solid fa-circle-check text-xl"></i>
+        <span>SLOT BOOKED SUCCESSFULLY! SEE YOU AT THE GYM.</span>
+    </div>
+
+    <script>
+        // Data Array for Classes (Injects dynamically to HTML)
+        const classesData = [
+            {
+                id: 1,
+                title: "POWERLIFTING 101",
+                category: "strength",
+                level: "L2 Intermediate",
+                duration: "60 Min",
+                desc: "Master the squat, bench press, and deadlift. Focus on raw strength, progressive overload, and perfect biomechanics. Requires solid foundation.",
+                img: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=800",
+                badge: "STRENGTH"
+            },
+            {
+                id: 2,
+                title: "IRON HIIT",
+                category: "cardio",
+                level: "L3 Advanced",
+                duration: "45 Min",
+                desc: "Extreme cardiovascular conditioning. Assault bikes, kettlebell swings, and burpees. Designed to maximize calorie burn and test your mental toughness.",
+                img: "https://images.unsplash.com/photo-1599058917212-d750089bc07e?q=80&w=800",
+                badge: "CARDIO"
+            },
+            {
+                id: 3,
+                title: "COMBAT YOGA",
+                category: "recovery",
+                level: "L1 Beginner",
+                duration: "50 Min",
+                desc: "Active recovery focused on hip mobility, spine health, and core stability. Essential for lifters to prevent injury and improve range of motion.",
+                img: "https://images.unsplash.com/photo-1552053831-71594a27632d?q=80&w=800",
+                badge: "RECOVERY"
+            },
+            {
+                id: 4,
+                title: "HYPERTROPHY",
+                category: "strength",
+                level: "L2 Intermediate",
+                duration: "60 Min",
+                desc: "Classic bodybuilding principles. Focus on time under tension, isolation movements, and building aesthetic muscle mass (The Gulshan pump).",
+                img: "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=800",
+                badge: "STRENGTH"
+            },
+            {
+                id: 5,
+                title: "SPIN CORE",
+                category: "cardio",
+                level: "L2 Intermediate",
+                duration: "45 Min",
+                desc: "High-energy indoor cycling combined with brutal core-crushing circuits off the bike. Low impact on joints, massive impact on fat loss.",
+                img: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=800",
+                badge: "CARDIO"
+            },
+            {
+                id: 6,
+                title: "MOBILITY W.O.D",
+                category: "recovery",
+                level: "L1 Beginner",
+                duration: "40 Min",
+                desc: "Workout of the Day focused entirely on stretching, foam rolling, and myofascial release. Your muscles will thank you.",
+                img: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=800",
+                badge: "RECOVERY"
+            }
+        ];
+
+        // 1. Render Classes to Grid
+        const grid = document.getElementById('class-grid');
+        
+        function renderGrid(data) {
+            grid.innerHTML = '';
+            data.forEach(cls => {
+                const html = `
+                    <div class="class-card bg-iron-dark border border-iron-gray hover:border-iron-neon transition-colors group relative overflow-hidden" data-category="${cls.category}">
+                        <div class="h-56 overflow-hidden relative">
+                            <img src="${cls.img}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-70 group-hover:opacity-100">
+                            <div class="absolute top-4 left-4 bg-iron-neon text-iron-black text-xs font-bold px-2 py-1 font-heading">${cls.badge}</div>
+                        </div>
+                        <div class="p-6 relative z-10 bg-iron-dark">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="text-2xl font-heading font-bold text-white group-hover:text-iron-neon transition-colors">${cls.title}</h3>
+                            </div>
+                            <div class="flex gap-3 text-xs font-body text-gray-400 mb-4">
+                                <span><i class="fa-regular fa-clock text-iron-neon"></i> ${cls.duration}</span>
+                                <span><i class="fa-solid fa-bolt text-iron-neon"></i> ${cls.level.split(' ')[0]}</span>
+                            </div>
+                            <button onclick="openModal(${cls.id})" class="w-full border border-white text-white font-heading py-2 hover:bg-white hover:text-black transition-colors">VIEW & BOOK</button>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += html;
+            });
+        }
+        
+        // Initial Render
+        renderGrid(classesData);
+
+        // 2. Filter Logic
+        function filterClasses(category) {
+            // Update active button styling
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Filter DOM elements based on data array
+            let filteredData = classesData;
+            if (category !== 'all') {
+                filteredData = classesData.filter(cls => cls.category === category);
+            }
+            
+            // Re-render with fade effect
+            grid.style.opacity = 0;
+            setTimeout(() => {
+                renderGrid(filteredData);
+                grid.style.opacity = 1;
+            }, 300);
+            grid.style.transition = "opacity 0.3s";
+        }
+
+        // 3. Modal Logic
+        function openModal(id) {
+            const cls = classesData.find(c => c.id === id);
+            
+            document.getElementById('modal-img').src = cls.img;
+            document.getElementById('modal-badge').innerText = cls.badge;
+            document.getElementById('modal-title').innerText = cls.title;
+            document.getElementById('modal-duration').innerHTML = `<i class="fa-regular fa-clock text-iron-neon mr-1"></i> ${cls.duration}`;
+            document.getElementById('modal-level').innerHTML = `<i class="fa-solid fa-bolt text-iron-neon mr-1"></i> ${cls.level}`;
+            document.getElementById('modal-desc').innerText = cls.desc;
+            document.getElementById('modal-class-input').value = cls.title; // Hidden input for form
+            
+            document.getElementById('class-modal').classList.remove('hidden');
+            document.getElementById('class-modal').classList.add('flex');
+            
+            // Prevent body scroll
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('class-modal').classList.add('hidden');
+            document.getElementById('class-modal').classList.remove('flex');
+            document.body.style.overflow = 'auto'; // Restore scroll
+        }
+
+        // 4. Booking Form & Toast Logic
+        function handleBooking(e) {
+            e.preventDefault();
+            
+            // Simulate API Call / Processing
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalText = btn.innerText;
+            btn.innerText = "PROCESSING...";
+            btn.classList.add('opacity-50', 'cursor-not-allowed');
+            
+            setTimeout(() => {
+                // Reset form
+                e.target.reset();
+                btn.innerText = originalText;
+                btn.classList.remove('opacity-50', 'cursor-not-allowed');
+                
+                // Close Modal
+                closeModal();
+                
+                // Show Toast
+                const toast = document.getElementById('toast');
+                toast.classList.add('show');
+                
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 4000);
+                
+            }, 1000);
+        }
+
+        // Navbar Scroll Effect & Mobile Menu
+        const navbar = document.getElementById('navbar');
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('py-1');
+                navbar.classList.remove('py-2');
+            } else {
+                navbar.classList.add('py-2');
+                navbar.classList.remove('py-1');
+            }
+        });
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+            const icon = mobileBtn.querySelector('i');
+            if(mobileMenu.classList.contains('hidden')){
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            }
+        });
+    </script>
+</body>
+</html>

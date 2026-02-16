@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Tools | IRONCORE Fitness</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        iron: {
+                            black: '#09090b',
+                            dark: '#18181b',
+                            gray: '#27272a',
+                            neon: '#ccff00', // Volt / Neon Yellow
+                            white: '#fafafa'
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['"Oswald"', 'sans-serif'],
+                        body: ['"Roboto"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #09090b; color: #fafafa; font-family: 'Roboto', sans-serif; overflow-x: hidden; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Oswald', sans-serif; text-transform: uppercase; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #09090b; }
+        ::-webkit-scrollbar-thumb { background: #ccff00; }
+
+        /* Neon Glow Utility */
+        .glow-text { text-shadow: 0 0 10px rgba(204, 255, 0, 0.7); }
+        .glow-box { box-shadow: 0 0 20px rgba(204, 255, 0, 0.2); }
+        .glow-box:hover { box-shadow: 0 0 30px rgba(204, 255, 0, 0.5); }
+
+        /* Image Overlay */
+        .img-overlay { position: relative; }
+        .img-overlay::after {
+            content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(9,9,11,1) 0%, rgba(9,9,11,0.4) 100%);
+        }
+        
+        /* Clip Path */
+        .clip-edge { clip-path: polygon(0 0, 100% 0, 95% 100%, 0% 100%); }
+
+        /* Tool Tabs */
+        .tool-tab.active { background-color: #ccff00; color: #09090b; border-color: #ccff00; }
+        .tool-panel { display: none; animation: fadeIn 0.4s ease-in-out forwards; }
+        .tool-panel.active { display: block; }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="selection:bg-iron-neon selection:text-iron-black relative">
+
+    <nav id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300 bg-iron-black shadow-lg border-b border-white/5 py-2">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <a href="index.html" class="text-3xl font-heading font-bold tracking-wider flex items-center gap-2">
+                <i class="fa-solid fa-dumbbell text-iron-neon"></i>
+                IRON<span class="text-iron-neon">CORE</span>
+            </a>
+
+            <ul class="hidden lg:flex items-center gap-8 font-heading tracking-wider text-lg">
+                <li><a href="index.html" class="hover:text-iron-neon transition-colors">HOME</a></li>
+                <li><a href="about.html" class="hover:text-iron-neon transition-colors">ABOUT</a></li>
+                <li><a href="classes.html" class="hover:text-iron-neon transition-colors">CLASSES</a></li>
+                <li><a href="trainers.html" class="hover:text-iron-neon transition-colors">TRAINERS</a></li>
+                <li><a href="schedule.html" class="hover:text-iron-neon transition-colors">SCHEDULE</a></li>
+                <li><a href="membership.html" class="hover:text-iron-neon transition-colors">PRICING</a></li>
+                <li><a href="tools.html" class="text-iron-neon border-b-2 border-iron-neon pb-1">TOOLS</a></li>
+            </ul>
+
+            <div class="flex items-center gap-6">
+                <a href="contact.html" class="hidden md:block bg-iron-neon text-iron-black font-heading px-6 py-2 text-lg font-bold hover:bg-white transition-colors clip-edge">
+                    JOIN NOW
+                </a>
+                <button id="mobile-menu-btn" class="lg:hidden text-iron-neon text-3xl">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-iron-dark border-b border-iron-neon/20 flex-col items-center py-6 gap-4 font-heading text-xl shadow-2xl">
+            <a href="index.html" class="hover:text-iron-neon">HOME</a>
+            <a href="about.html" class="hover:text-iron-neon">ABOUT</a>
+            <a href="classes.html" class="hover:text-iron-neon">CLASSES</a>
+            <a href="trainers.html" class="hover:text-iron-neon">TRAINERS</a>
+            <a href="schedule.html" class="hover:text-iron-neon">SCHEDULE</a>
+            <a href="membership.html" class="hover:text-iron-neon">PRICING</a>
+            <a href="tools.html" class="text-iron-neon">TOOLS</a>
+            <a href="contact.html" class="bg-iron-neon text-iron-black px-8 py-3 mt-4">JOIN NOW</a>
+        </div>
+    </nav>
+
+    <header class="relative pt-32 pb-24 px-6 bg-iron-black text-center border-b border-white/5 img-overlay">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=2070" class="w-full h-full object-cover opacity-20 grayscale">
+        </div>
+        <div class="max-w-4xl mx-auto relative z-10 pt-10">
+            <span class="text-iron-neon font-heading tracking-[0.3em] text-sm md:text-xl mb-4 block"><i class="fa-solid fa-calculator mr-2"></i> DATA DRIVEN RESULTS</span>
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-heading font-bold uppercase mb-6">
+                KNOW YOUR <span class="text-transparent bg-clip-text bg-gradient-to-r from-iron-neon to-white">METRICS.</span>
+            </h1>
+            <p class="text-gray-400 font-body text-lg md:text-xl max-w-2xl mx-auto">
+                You can't manage what you don't measure. Use our advanced fitness calculators to establish your baseline and set your targets.
+            </p>
+        </div>
+    </header>
+
+    <section class="py-8 bg-iron-dark sticky top-[72px] z-40 border-b border-white/10 shadow-lg">
+        <div class="max-w-7xl mx-auto px-6 flex flex-wrap justify-center gap-4">
+            <button onclick="switchTool('bmi')" id="tab-bmi" class="tool-tab active border border-iron-gray text-white px-6 py-3 font-heading tracking-wider hover:border-iron-neon transition-colors text-sm md:text-base flex items-center gap-2">
+                <i class="fa-solid fa-weight-scale"></i> BMI CALCULATOR
+            </button>
+            <button onclick="switchTool('bmr')" id="tab-bmr" class="tool-tab border border-iron-gray text-white px-6 py-3 font-heading tracking-wider hover:border-iron-neon transition-colors text-sm md:text-base flex items-center gap-2">
+                <i class="fa-solid fa-fire"></i> BMR & MACROS
+            </button>
+            <button onclick="switchTool('1rm')" id="tab-1rm" class="tool-tab border border-iron-gray text-white px-6 py-3 font-heading tracking-wider hover:border-iron-neon transition-colors text-sm md:text-base flex items-center gap-2">
+                <i class="fa-solid fa-dumbbell"></i> 1-REP MAX
+            </button>
+            <button onclick="switchTool('water')" id="tab-water" class="tool-tab border border-iron-gray text-white px-6 py-3 font-heading tracking-wider hover:border-iron-neon transition-colors text-sm md:text-base flex items-center gap-2">
+                <i class="fa-solid fa-droplet"></i> HYDRATION
+            </button>
+        </div>
+    </section>
+
+    <section class="py-24 bg-iron-black min-h-[600px]">
+        <div class="max-w-4xl mx-auto px-6">
+            
+            <div id="panel-bmi" class="tool-panel active">
+                <div class="text-center mb-10">
+                    <h2 class="text-4xl font-heading font-bold text-white mb-2">BODY MASS INDEX</h2>
+                    <p class="text-gray-400 font-body">Calculate your body fat estimate based on height and weight.</p>
+                </div>
+                
+                <div class="bg-iron-dark border border-iron-gray p-8 glow-box">
+                    <form id="form-bmi" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2 uppercase font-heading tracking-wider">Height (CM)</label>
+                                <input type="number" id="inp-bmi-h" required class="w-full bg-iron-black border border-iron-gray p-4 text-white focus:border-iron-neon outline-none transition-colors text-lg" placeholder="e.g. 175">
+                            </div>
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2 uppercase font-heading tracking-wider">Weight (KG)</label>
+                                <input type="number" id="inp-bmi-w" required class="w-full bg-iron-black border border-iron-gray p-4 text-white focus:border-iron-neon outline-none transition-colors text-lg" placeholder="e.g. 75">
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full bg-iron-neon text-iron-black font-heading font-bold py-4 text-xl hover:bg-white transition-colors clip-edge">CALCULATE BMI</button>
+                    </form>
+                    
+                    <div id="res-bmi" class="hidden mt-8 text-center border-t border-iron-gray pt-8">
+                        <h4 class="text-iron-neon font-heading text-2xl mb-2">YOUR SCORE</h4>
+                        <div class="text-7xl font-heading font-bold text-white mb-4" id="out-bmi-score">0.0</div>
+                        <div id="out-bmi-category" class="inline-block px-6 py-2 text-lg font-bold font-heading tracking-widest text-iron-black bg-white">CATEGORY</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="panel-bmr" class="tool-panel">
+                <div class="text-center mb-10">
+                    <h2 class="text-4xl font-heading font-bold text-white mb-2">BMR & CALORIE NEEDS</h2>
+                    <p class="text-gray-400 font-body">Determine your Basal Metabolic Rate and daily caloric needs to bulk, cut, or maintain.</p>
+                </div>
+                
+                <div class="bg-iron-dark border border-iron-gray p-8 glow-box">
+                    <form id="form-bmr" class="space-y-6">
+                        <div class="grid md:grid-cols-3 gap-6">
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2 uppercase font-heading tracking-wider">Age</label>
+                                <input type="number" id="inp-bmr-age" required class="w-full bg-iron-black border border-iron-gray p-4 text-white focus:border-iron-neon outline-none transition-colors" placeholder="e.g. 25">
+                            </div>
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2 uppercase font-heading tracking-wider">Gender</label>
+                                <select id="inp-bmr-gender" class="w-full bg-iron-black border border-iron-gray p-4 text-white focus:border-iron-neon outline-none transition-colors cursor-pointer">
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2 uppercase font-heading tracking-wider">Weight (KG)</label>
+                                <input type="number" id="inp-bmr-w" required class="w-full bg-iron-black border border-iron-gray p-4 text-white focus:border-iron-neon outline-none transition-colors" placeholder="e.g. 70">
+                            </div>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2 uppercase font-heading tracking-wider">Height (CM)</label>
+                                <input type="number" id="inp-bmr-h" required class="w-full bg-iron-black border border-iron-gray p-4 text-white focus:border-iron-neon outline-none transition-colors" placeholder="e.g. 170">
+                            </div>
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2 uppercase font-heading tracking-wider">Activity Level</label>
+                                <select id="inp-bmr-activity" class="w-full bg-iron-black border border-iron-gray p-4 text-white focus:border-iron-neon outline-none transition-colors cursor-pointer text-sm">
+                                    <option value="1.2">Sedentary (Desk Job)</option>
+                                    <option value="1.375">Lightly Active (1-3 days/wk)</option>
+                                    <option value="1.55">Moderately Active (3-5 days/wk)</option>
+                                    <option value="1.725">Very Active (6-7 days/wk)</option>
+                                    <option value="1.9">Extra Active (Athlete/Physical Job)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full bg-iron-neon text-iron-black font-heading font-bold py-4 text-xl hover:bg-white transition-colors clip-edge">CALCULATE MACROS</button>
+                    </form>
+                    
+                    <div id="res-bmr" class="hidden mt-8 border-t border-iron-gray pt-8">
+                        <div class="text-center mb-8">
+                            <p class="text-gray-400 font-heading tracking-widest text-sm mb-1">MAINTENANCE CALORIES</p>
+                            <h4 class="text-5xl font-heading font-bold text-iron-neon" id="out-bmr-maint">0 <span class="text-xl text-white">KCAL</span></h4>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="bg-iron-black p-6 border border-red-500/50 text-center">
+                                <h5 class="font-heading text-red-500 mb-2 tracking-widest">AGGRESSIVE CUT</h5>
+                                <p class="text-3xl font-bold text-white mb-2" id="out-bmr-cut">0</p>
+                                <p class="text-xs text-gray-500 font-body">Deficit for Fat Loss</p>
+                            </div>
+                            <div class="bg-iron-black p-6 border border-green-500/50 text-center">
+                                <h5 class="font-heading text-green-500 mb-2 tracking-widest">LEAN BULK</h5>
+                                <p class="text-3xl font-bold text-white mb-2" id="out-bmr-bulk">0</p>
+                                <p class="text-xs text-gray-500 font-body">Surplus for Muscle Gain</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="panel-1rm" class="tool-panel">
+                <div class="text-center mb-10">
+                    <h2 class="text-4xl font-heading font-bold text-white mb-2">1-REP MAX (1RM)</h2>
+                    <p class="text-gray-400 font-body">Estimate your maximum lift for one repetition to properly program your training percentages.</p>
+                </div>
+                
+                <div class="bg-iron-dark border border-iron-gray p-8 glow-box">
+                    <form id="form-1rm" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2 uppercase font-heading tracking-wider">Weight Lifted (KG)</label>
+                                <input type="number" id="inp-1rm-w" required class="w-full bg-iron-black border border-iron-gray p-4 text-white focus:border-iron-neon outline-none transition-colors text-lg" placeholder="e.g. 100">
+                            </div>
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2 uppercase font-heading tracking-wider">Reps Performed</label>
+                                <input type="number" id="inp-1rm-r" required class="w-full bg-iron-black border border-iron-gray p-4 text-white focus:border-iron-neon outline-none transition-colors text-lg" placeholder="e.g. 5" max="20">
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full bg-iron-neon text-iron-black font-heading font-bold py-4 text-xl hover:bg-white transition-colors clip-edge">CALCULATE 1RM</button>
+                    </form>
+                    
+                    <div id="res-1rm" class="hidden mt-8 text-center border-t border-iron-gray pt-8">
+                        <p class="text-gray-400 font-heading tracking-widest text-sm mb-1">ESTIMATED 1-REP MAX</p>
+                        <h4 class="text-6xl font-heading font-bold text-white mb-8" id="out-1rm-max">0 <span class="text-2xl text-iron-neon">KG</span></h4>
+                        
+                        <div class="grid grid-cols-3 gap-4 text-sm font-heading tracking-wider">
+                            <div class="bg-iron-black py-3 border border-iron-gray">
+                                <span class="text-gray-500 block mb-1">90%</span>
+                                <span class="text-iron-neon font-bold text-lg" id="out-1rm-90">0 KG</span>
+                            </div>
+                            <div class="bg-iron-black py-3 border border-iron-gray">
+                                <span class="text-gray-500 block mb-1">80%</span>
+                                <span class="text-iron-neon font-bold text-lg" id="out-1rm-80">0 KG</span>
+                            </div>
+                            <div class="bg-iron-black py-3 border border-iron-gray">
+                                <span class="text-gray-500 block mb-1">70%</span>
+                                <span class="text-iron-neon font-bold text-lg" id="out-1rm-70">0 KG</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="panel-water" class="tool-panel">
+                <div class="text-center mb-10">
+                    <h2 class="text-4xl font-heading font-bold text-white mb-2">HYDRATION TRACKER</h2>
+                    <p class="text-gray-400 font-body">Dhaka's heat demands proper hydration. Calculate your minimum daily water intake.</p>
+                </div>
+                
+                <div class="bg-iron-dark border border-iron-gray p-8 glow-box">
+                    <form id="form-water" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6 items-end">
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2 uppercase font-heading tracking-wider">Current Weight (KG)</label>
+                                <input type="number" id="inp-water-w" required class="w-full bg-iron-black border border-iron-gray p-4 text-white focus:border-iron-neon outline-none transition-colors text-lg" placeholder="e.g. 80">
+                            </div>
+                            <div class="flex items-center gap-3 bg-iron-black border border-iron-gray p-4">
+                                <input type="checkbox" id="inp-water-active" class="w-5 h-5 accent-iron-neon cursor-pointer">
+                                <label class="text-white font-body text-sm cursor-pointer" for="inp-water-active">I workout intensely / sweat heavily</label>
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full bg-blue-500 text-white font-heading font-bold py-4 text-xl hover:bg-blue-400 transition-colors clip-edge">CALCULATE WATER</button>
+                    </form>
+                    
+                    <div id="res-water" class="hidden mt-8 text-center border-t border-iron-gray pt-8">
+                        <i class="fa-solid fa-droplet text-6xl text-blue-500 mb-4 animate-pulse"></i>
+                        <p class="text-gray-400 font-heading tracking-widest text-sm mb-1">DAILY TARGET</p>
+                        <h4 class="text-6xl font-heading font-bold text-white" id="out-water-amt">0.0 <span class="text-2xl text-blue-500">LITERS</span></h4>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="py-24 bg-iron-dark border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+            <div>
+                <h3 class="text-iron-neon tracking-widest mb-2">LOCAL NUTRITION</h3>
+                <h2 class="text-4xl md:text-5xl font-heading font-bold text-white mb-6">THE DHAKA <span class="text-gray-500">DIET PROTOCOL</span></h2>
+                <p class="text-gray-300 font-body mb-6 leading-relaxed">
+                    You don't need to eat only boiled broccoli to get shredded. Our nutritionists specialize in adjusting the traditional Bangladeshi diet to fit your macros.
+                </p>
+                <div class="space-y-6 mt-8">
+                    <div class="flex gap-4">
+                        <div class="w-12 h-12 bg-iron-black border border-iron-neon text-iron-neon flex items-center justify-center font-heading text-xl shrink-0">01</div>
+                        <div>
+                            <h4 class="font-heading text-xl text-white mb-1">Managing White Rice</h4>
+                            <p class="text-gray-400 text-sm">Rice isn't the enemy, portion size is. We teach you how to weigh your Bhaat and time it around your workouts for maximum energy.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-12 h-12 bg-iron-black border border-iron-neon text-iron-neon flex items-center justify-center font-heading text-xl shrink-0">02</div>
+                        <div>
+                            <h4 class="font-heading text-xl text-white mb-1">Local Protein Sources</h4>
+                            <p class="text-gray-400 text-sm">From farm-fresh eggs and local chicken to Ruhi fish. We build your protein targets using affordable, locally available sources.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-12 h-12 bg-iron-black border border-red-500 text-red-500 flex items-center justify-center font-heading text-xl shrink-0">03</div>
+                        <div>
+                            <h4 class="font-heading text-xl text-white mb-1">The Tehari Trap</h4>
+                            <p class="text-gray-400 text-sm">Yes, you can still have Kacchi or Tehari. We show you how to structure "Refeed Days" without ruining your weekly caloric deficit.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="relative img-overlay">
+                <img src="https://images.unsplash.com/photo-1547592180-85f173990554?q=80&w=800" alt="Nutrition Prep" class="w-full h-[600px] object-cover border-4 border-iron-gray shadow-2xl">
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-iron-black relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-1/3 h-full bg-iron-neon/5 blur-[100px] z-0"></div>
+        <div class="max-w-3xl mx-auto px-6 relative z-10 text-center">
+            <i class="fa-solid fa-file-pdf text-6xl text-iron-neon mb-6"></i>
+            <h2 class="text-4xl font-heading font-bold text-white mb-4">GET YOUR CUSTOM PROTOCOL</h2>
+            <p class="text-gray-400 font-body mb-8">
+                Send your calculator results directly to our head coaches. We will email you a free 7-day starter plan tailored to your metrics.
+            </p>
+            
+            <form class="bg-iron-dark p-8 border border-iron-gray glow-box space-y-4 text-left" onsubmit="event.preventDefault(); alert('Request sent! Check your inbox in 24 hours.');">
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1 uppercase font-heading tracking-wider">Name</label>
+                        <input type="text" required class="w-full bg-iron-black border border-iron-gray p-3 text-white focus:border-iron-neon outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1 uppercase font-heading tracking-wider">Email</label>
+                        <input type="email" required class="w-full bg-iron-black border border-iron-gray p-3 text-white focus:border-iron-neon outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1 uppercase font-heading tracking-wider">Primary Goal</label>
+                    <select required class="w-full bg-iron-black border border-iron-gray p-3 text-white focus:border-iron-neon outline-none cursor-pointer">
+                        <option value="">Select your goal...</option>
+                        <option>Fat Loss (Cutting)</option>
+                        <option>Muscle Building (Bulking)</option>
+                        <option>Strength & Powerlifting</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full bg-white text-iron-black py-4 font-heading font-bold hover:bg-iron-neon transition-colors mt-4 clip-edge text-lg">
+                    REQUEST PLAN NOW
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <section class="py-16 bg-iron-neon text-iron-black relative overflow-hidden border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between relative z-10">
+            <div class="md:w-1/2 mb-8 md:mb-0">
+                <h2 class="text-4xl font-heading font-bold mb-4 uppercase">Calculators In Your Pocket</h2>
+                <p class="font-body text-lg mb-8 opacity-90 font-bold">Download the IRONCORE app to save your metrics, track your 1RM progression, and log your daily water intake.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="bg-iron-black text-white px-6 py-3 font-heading flex items-center gap-3 hover:bg-gray-800 transition"><i class="fa-brands fa-apple text-2xl"></i> App Store</a>
+                    <a href="#" class="bg-transparent border-2 border-black text-black px-6 py-3 font-heading flex items-center gap-3 hover:bg-black hover:text-white transition"><i class="fa-brands fa-google-play text-2xl"></i> Google Play</a>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-end">
+                <i class="fa-solid fa-chart-pie text-9xl opacity-20"></i>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-iron-black text-center">
+        <div class="max-w-2xl mx-auto px-6">
+            <h2 class="text-3xl font-heading font-bold text-white mb-4">NUMBERS DON'T LIE.</h2>
+            <p class="text-gray-400 mb-8 font-body">You know where you stand. Now it's time to put in the work. Join the elite.</p>
+            <a href="membership.html" class="border-2 border-iron-neon text-iron-neon font-heading px-10 py-4 text-xl font-bold hover:bg-iron-neon hover:text-black transition-colors clip-edge inline-block">
+                VIEW MEMBERSHIPS
+            </a>
+        </div>
+    </section>
+
+    <footer class="bg-iron-black border-t border-white/10 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+            <div>
+                <a href="index.html" class="text-3xl font-heading font-bold tracking-wider flex items-center gap-2 mb-6">
+                    <i class="fa-solid fa-dumbbell text-iron-neon"></i>
+                    IRON<span class="text-iron-neon">CORE</span>
+                </a>
+                <p class="text-gray-400 font-body text-sm mb-6">
+                    Dhaka's premium hardcore fitness facility. We build bodies, discipline, and strong minds. 
+                </p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 bg-iron-dark flex items-center justify-center text-iron-neon hover:bg-iron-neon hover:text-black transition"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 bg-iron-dark flex items-center justify-center text-iron-neon hover:bg-iron-neon hover:text-black transition"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-10 h-10 bg-iron-dark flex items-center justify-center text-iron-neon hover:bg-iron-neon hover:text-black transition"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="text-white font-heading text-xl mb-6 uppercase">Quick Links</h4>
+                <ul class="space-y-3 text-gray-400 font-body text-sm">
+                    <li><a href="about.html" class="hover:text-iron-neon transition">About Us</a></li>
+                    <li><a href="classes.html" class="hover:text-iron-neon transition">Class Schedule</a></li>
+                    <li><a href="trainers.html" class="hover:text-iron-neon transition">Our Trainers</a></li>
+                    <li><a href="membership.html" class="hover:text-iron-neon transition">Pricing & Plans</a></li>
+                    <li><a href="tools.html" class="text-iron-neon transition">BMI Calculator</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-white font-heading text-xl mb-6 uppercase">Find Us</h4>
+                <ul class="space-y-4 text-gray-400 font-body text-sm">
+                    <li class="flex gap-3">
+                        <i class="fa-solid fa-location-dot text-iron-neon mt-1"></i>
+                        <span>House 42, Road 11, Block F<br>Banani, Dhaka 1213</span>
+                    </li>
+                    <li class="flex gap-3 items-center">
+                        <i class="fa-solid fa-phone text-iron-neon"></i>
+                        <span>+880 1711 223344</span>
+                    </li>
+                    <li class="flex gap-3 items-center">
+                        <i class="fa-solid fa-envelope text-iron-neon"></i>
+                        <span>join@ironcore.com.bd</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-white font-heading text-xl mb-6 uppercase">Newsletter</h4>
+                <p class="text-gray-400 font-body text-sm mb-4">Subscribe for workout tips and special offers.</p>
+                <form class="flex" onsubmit="event.preventDefault(); alert('Subscribed successfully!');">
+                    <input type="email" required placeholder="Email Address" class="bg-iron-dark border border-iron-gray p-3 text-white outline-none w-full focus:border-iron-neon text-sm">
+                    <button type="submit" class="bg-iron-neon text-iron-black px-4 font-heading font-bold hover:bg-white transition"><i class="fa-solid fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="border-t border-white/10 pt-8 text-center text-gray-500 font-body text-xs">
+            <p>&copy; 2026 IRONCORE Fitness Bangladesh. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Tab Switching Logic
+        function switchTool(toolId) {
+            // Reset Tabs
+            document.querySelectorAll('.tool-tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(`tab-${toolId}`).classList.add('active');
+
+            // Hide all panels, show target
+            document.querySelectorAll('.tool-panel').forEach(p => p.classList.remove('active'));
+            document.getElementById(`panel-${toolId}`).classList.add('active');
+        }
+
+        // 2. BMI Calculator Logic
+        document.getElementById('form-bmi').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const h = parseFloat(document.getElementById('inp-bmi-h').value) / 100;
+            const w = parseFloat(document.getElementById('inp-bmi-w').value);
+            
+            if (h > 0 && w > 0) {
+                const bmi = (w / (h * h)).toFixed(1);
+                document.getElementById('out-bmi-score').innerText = bmi;
+                
+                const catEl = document.getElementById('out-bmi-category');
+                if (bmi < 18.5) {
+                    catEl.innerText = "UNDERWEIGHT";
+                    catEl.className = "inline-block px-6 py-2 text-lg font-bold font-heading tracking-widest text-black bg-yellow-400";
+                } else if (bmi < 24.9) {
+                    catEl.innerText = "NORMAL";
+                    catEl.className = "inline-block px-6 py-2 text-lg font-bold font-heading tracking-widest text-black bg-green-400";
+                } else if (bmi < 29.9) {
+                    catEl.innerText = "OVERWEIGHT";
+                    catEl.className = "inline-block px-6 py-2 text-lg font-bold font-heading tracking-widest text-white bg-orange-500";
+                } else {
+                    catEl.innerText = "OBESE";
+                    catEl.className = "inline-block px-6 py-2 text-lg font-bold font-heading tracking-widest text-white bg-red-600";
+                }
+                
+                document.getElementById('res-bmi').classList.remove('hidden');
+            }
+        });
+
+        // 3. BMR Calculator Logic (Mifflin-St Jeor)
+        document.getElementById('form-bmr').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const age = parseInt(document.getElementById('inp-bmr-age').value);
+            const gender = document.getElementById('inp-bmr-gender').value;
+            const w = parseFloat(document.getElementById('inp-bmr-w').value);
+            const h = parseFloat(document.getElementById('inp-bmr-h').value);
+            const activity = parseFloat(document.getElementById('inp-bmr-activity').value);
+            
+            if (age && w && h) {
+                let bmr;
+                if (gender === 'male') {
+                    bmr = (10 * w) + (6.25 * h) - (5 * age) + 5;
+                } else {
+                    bmr = (10 * w) + (6.25 * h) - (5 * age) - 161;
+                }
+                
+                const tdee = Math.round(bmr * activity);
+                const cut = tdee - 500;
+                const bulk = tdee + 300;
+                
+                document.getElementById('out-bmr-maint').innerHTML = `${tdee} <span class="text-xl text-white">KCAL</span>`;
+                document.getElementById('out-bmr-cut').innerText = `${cut} KCAL`;
+                document.getElementById('out-bmr-bulk').innerText = `${bulk} KCAL`;
+                
+                document.getElementById('res-bmr').classList.remove('hidden');
+            }
+        });
+
+        // 4. 1-Rep Max Logic (Epley Formula)
+        document.getElementById('form-1rm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const w = parseFloat(document.getElementById('inp-1rm-w').value);
+            const r = parseInt(document.getElementById('inp-1rm-r').value);
+            
+            if (w > 0 && r > 0) {
+                // Epley Formula: 1RM = w * (1 + r/30)
+                let max = w;
+                if (r > 1) {
+                    max = w * (1 + (r / 30));
+                }
+                
+                max = Math.round(max);
+                document.getElementById('out-1rm-max').innerHTML = `${max} <span class="text-2xl text-iron-neon">KG</span>`;
+                document.getElementById('out-1rm-90').innerText = `${Math.round(max * 0.90)} KG`;
+                document.getElementById('out-1rm-80').innerText = `${Math.round(max * 0.80)} KG`;
+                document.getElementById('out-1rm-70').innerText = `${Math.round(max * 0.70)} KG`;
+                
+                document.getElementById('res-1rm').classList.remove('hidden');
+            }
+        });
+
+        // 5. Water Intake Logic
+        document.getElementById('form-water').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const w = parseFloat(document.getElementById('inp-water-w').value);
+            const active = document.getElementById('inp-water-active').checked;
+            
+            if (w > 0) {
+                // Base: 0.033 Liters per KG. Active: 0.04 Liters per KG
+                let multiplier = active ? 0.045 : 0.033;
+                // Add extra for BD heat context
+                let target = (w * multiplier).toFixed(1);
+                
+                document.getElementById('out-water-amt').innerHTML = `${target} <span class="text-2xl text-blue-500">LITERS</span>`;
+                document.getElementById('res-water').classList.remove('hidden');
+            }
+        });
+
+        // Navbar Scroll Effect & Mobile Menu
+        const navbar = document.getElementById('navbar');
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('py-1');
+                navbar.classList.remove('py-2');
+            } else {
+                navbar.classList.add('py-2');
+                navbar.classList.remove('py-1');
+            }
+        });
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+            const icon = mobileBtn.querySelector('i');
+            if(mobileMenu.classList.contains('hidden')){
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            }
+        });
+    </script>
+</body>
+</html>

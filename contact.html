@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | IRONCORE Fitness</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        iron: {
+                            black: '#09090b',
+                            dark: '#18181b',
+                            gray: '#27272a',
+                            neon: '#ccff00', // Volt / Neon Yellow
+                            white: '#fafafa'
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['"Oswald"', 'sans-serif'],
+                        body: ['"Roboto"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #09090b; color: #fafafa; font-family: 'Roboto', sans-serif; overflow-x: hidden; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Oswald', sans-serif; text-transform: uppercase; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #09090b; }
+        ::-webkit-scrollbar-thumb { background: #ccff00; }
+
+        /* Neon Glow Utility */
+        .glow-text { text-shadow: 0 0 10px rgba(204, 255, 0, 0.7); }
+        .glow-box { box-shadow: 0 0 20px rgba(204, 255, 0, 0.2); }
+        .glow-box:hover { box-shadow: 0 0 30px rgba(204, 255, 0, 0.5); }
+
+        /* Image Overlay */
+        .img-overlay { position: relative; }
+        .img-overlay::after {
+            content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(9,9,11,1) 0%, rgba(9,9,11,0.4) 100%);
+        }
+        
+        /* Clip Path */
+        .clip-edge { clip-path: polygon(0 0, 100% 0, 95% 100%, 0% 100%); }
+
+        /* Toast */
+        #toast { transition: transform 0.3s ease, opacity 0.3s ease; transform: translateY(100%); opacity: 0; }
+        #toast.show { transform: translateY(0); opacity: 1; }
+
+        /* Accordion transition */
+        .accordion-content { transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out; max-height: 0; opacity: 0; overflow: hidden; }
+        .accordion-content.open { max-height: 300px; opacity: 1; }
+
+        /* Branch Tab Active */
+        .branch-tab.active { background-color: #ccff00; color: #09090b; }
+    </style>
+</head>
+<body class="selection:bg-iron-neon selection:text-iron-black relative">
+
+    <nav id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300 bg-iron-black shadow-lg border-b border-white/5 py-2">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <a href="index.html" class="text-3xl font-heading font-bold tracking-wider flex items-center gap-2">
+                <i class="fa-solid fa-dumbbell text-iron-neon"></i>
+                IRON<span class="text-iron-neon">CORE</span>
+            </a>
+
+            <ul class="hidden lg:flex items-center gap-8 font-heading tracking-wider text-lg">
+                <li><a href="index.html" class="hover:text-iron-neon transition-colors">HOME</a></li>
+                <li><a href="about.html" class="hover:text-iron-neon transition-colors">ABOUT</a></li>
+                <li><a href="classes.html" class="hover:text-iron-neon transition-colors">CLASSES</a></li>
+                <li><a href="trainers.html" class="hover:text-iron-neon transition-colors">TRAINERS</a></li>
+                <li><a href="schedule.html" class="hover:text-iron-neon transition-colors">SCHEDULE</a></li>
+                <li><a href="membership.html" class="hover:text-iron-neon transition-colors">PRICING</a></li>
+                <li><a href="tools.html" class="hover:text-iron-neon transition-colors">TOOLS</a></li>
+            </ul>
+
+            <div class="flex items-center gap-6">
+                <a href="contact.html" class="hidden md:block bg-white text-iron-black font-heading px-6 py-2 text-lg font-bold transition-colors clip-edge">
+                    CONTACT US
+                </a>
+                <button id="mobile-menu-btn" class="lg:hidden text-iron-neon text-3xl">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-iron-dark border-b border-iron-neon/20 flex-col items-center py-6 gap-4 font-heading text-xl shadow-2xl">
+            <a href="index.html" class="hover:text-iron-neon">HOME</a>
+            <a href="about.html" class="hover:text-iron-neon">ABOUT</a>
+            <a href="classes.html" class="hover:text-iron-neon">CLASSES</a>
+            <a href="trainers.html" class="hover:text-iron-neon">TRAINERS</a>
+            <a href="schedule.html" class="hover:text-iron-neon">SCHEDULE</a>
+            <a href="membership.html" class="hover:text-iron-neon">PRICING</a>
+            <a href="tools.html" class="hover:text-iron-neon">TOOLS</a>
+            <a href="contact.html" class="bg-iron-neon text-iron-black px-8 py-3 mt-4">CONTACT US</a>
+        </div>
+    </nav>
+
+    <header class="relative pt-32 pb-24 px-6 bg-iron-black text-center border-b border-white/5 img-overlay">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=2070" class="w-full h-full object-cover opacity-30 grayscale">
+        </div>
+        <div class="max-w-4xl mx-auto relative z-10 pt-10">
+            <span class="text-iron-neon font-heading tracking-[0.3em] text-sm md:text-xl mb-4 block"><i class="fa-solid fa-tower-broadcast mr-2"></i> INITIATE CONTACT</span>
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-heading font-bold uppercase mb-6">
+                NO <span class="text-transparent bg-clip-text bg-gradient-to-r from-iron-neon to-white">EXCUSES.</span>
+            </h1>
+            <p class="text-gray-400 font-body text-lg md:text-xl max-w-2xl mx-auto">
+                Got questions about memberships, personal training, or corporate packages? Reach out to our team. We respond fast.
+            </p>
+        </div>
+    </header>
+
+    <section class="py-16 bg-iron-dark border-b border-white/5 relative z-20 -mt-10">
+        <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-3 gap-6">
+            <div class="bg-iron-black border border-iron-gray p-8 text-center group hover:border-iron-neon transition-colors">
+                <div class="w-16 h-16 mx-auto bg-iron-dark flex items-center justify-center rounded-full text-iron-neon text-2xl mb-4 group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-phone"></i>
+                </div>
+                <h3 class="font-heading text-2xl text-white mb-2">CALL US</h3>
+                <p class="text-gray-400 font-body text-sm mb-4">Available 8 AM - 10 PM</p>
+                <a href="tel:+8801711223344" class="text-iron-neon font-bold text-xl hover:text-white transition">+880 1711 223344</a>
+            </div>
+            <div class="bg-iron-black border border-iron-gray p-8 text-center group hover:border-iron-neon transition-colors glow-box transform md:-translate-y-4">
+                <div class="w-16 h-16 mx-auto bg-iron-neon flex items-center justify-center rounded-full text-iron-black text-2xl mb-4 group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <h3 class="font-heading text-2xl text-white mb-2">VISIT US</h3>
+                <p class="text-gray-400 font-body text-sm mb-4">Walk-ins always welcome</p>
+                <a href="#locations" class="text-iron-neon font-bold text-xl hover:text-white transition">View Branches</a>
+            </div>
+            <div class="bg-iron-black border border-iron-gray p-8 text-center group hover:border-iron-neon transition-colors">
+                <div class="w-16 h-16 mx-auto bg-iron-dark flex items-center justify-center rounded-full text-iron-neon text-2xl mb-4 group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-envelope"></i>
+                </div>
+                <h3 class="font-heading text-2xl text-white mb-2">EMAIL US</h3>
+                <p class="text-gray-400 font-body text-sm mb-4">We reply within 24 hours</p>
+                <a href="mailto:join@ironcore.com.bd" class="text-iron-neon font-bold text-xl hover:text-white transition">join@ironcore.com.bd</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="locations" class="pt-24 bg-iron-black">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h2 class="text-4xl md:text-5xl font-heading font-bold text-white mb-8">OUR <span class="text-gray-500">FACILITIES</span></h2>
+            
+            <div class="flex justify-center gap-4 mb-12">
+                <button onclick="switchBranch('banani')" id="btn-banani" class="branch-tab active border-2 border-iron-neon text-white px-8 py-3 font-heading text-xl font-bold hover:bg-iron-neon hover:text-iron-black transition-colors clip-edge">
+                    BANANI HQ
+                </button>
+                <button onclick="switchBranch('dhanmondi')" id="btn-dhanmondi" class="branch-tab border-2 border-iron-gray text-white px-8 py-3 font-heading text-xl font-bold hover:border-iron-neon hover:text-iron-neon transition-colors clip-edge">
+                    DHANMONDI
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="pb-24 bg-iron-black border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-stretch" id="branch-content">
+            </div>
+    </section>
+
+    <section class="py-24 bg-iron-dark relative overflow-hidden">
+        <div class="absolute left-0 top-0 w-1/3 h-full bg-iron-neon/5 blur-[100px] z-0"></div>
+        <div class="max-w-4xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-12">
+                <h3 class="text-iron-neon tracking-widest mb-2">SEND A MESSAGE</h3>
+                <h2 class="text-4xl md:text-5xl font-heading font-bold">CONTACT <span class="text-gray-500">SUPPORT</span></h2>
+            </div>
+            
+            <div class="bg-iron-black p-8 md:p-12 border border-iron-gray glow-box relative">
+                <div id="form-loader" class="hidden absolute inset-0 bg-iron-black/90 z-20 flex flex-col items-center justify-center">
+                    <i class="fa-solid fa-circle-notch text-5xl text-iron-neon animate-spin mb-4"></i>
+                    <p class="font-heading tracking-widest text-iron-neon">TRANSMITTING...</p>
+                </div>
+
+                <form id="contact-form" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-2 uppercase font-heading tracking-wider">Full Name</label>
+                            <input type="text" required class="w-full bg-iron-dark border border-iron-gray p-4 text-white focus:border-iron-neon outline-none transition-colors" placeholder="e.g. Tareq Mahmud">
+                        </div>
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-2 uppercase font-heading tracking-wider">Phone Number</label>
+                            <input type="tel" required class="w-full bg-iron-dark border border-iron-gray p-4 text-white focus:border-iron-neon outline-none transition-colors" placeholder="e.g. 017XXXXXXXX">
+                        </div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-2 uppercase font-heading tracking-wider">Email Address</label>
+                            <input type="email" required class="w-full bg-iron-dark border border-iron-gray p-4 text-white focus:border-iron-neon outline-none transition-colors" placeholder="you@example.com">
+                        </div>
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-2 uppercase font-heading tracking-wider">Inquiry Type</label>
+                            <select required class="w-full bg-iron-dark border border-iron-gray p-4 text-white focus:border-iron-neon outline-none transition-colors cursor-pointer appearance-none">
+                                <option value="" disabled selected>Select Subject</option>
+                                <option>Membership & Pricing</option>
+                                <option>Personal Training</option>
+                                <option>Corporate/Squad Plan</option>
+                                <option>General Inquiry</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm text-gray-400 mb-2 uppercase font-heading tracking-wider">Message</label>
+                        <textarea rows="4" required class="w-full bg-iron-dark border border-iron-gray p-4 text-white focus:border-iron-neon outline-none transition-colors resize-none" placeholder="How can we help you crush your goals?"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-iron-neon text-iron-black py-5 text-xl font-heading font-bold hover:bg-white transition-colors clip-edge mt-4">
+                        SEND TRANSMISSION
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12 bg-[#25D366] text-white">
+        <div class="max-w-5xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-6">
+                <i class="fa-brands fa-whatsapp text-6xl"></i>
+                <div>
+                    <h3 class="text-3xl font-heading font-bold mb-1 uppercase">Prefer Instant Replies?</h3>
+                    <p class="font-body font-bold opacity-90">Message our support team directly on WhatsApp.</p>
+                </div>
+            </div>
+            <a href="https://wa.me/8801711223344" target="_blank" class="bg-white text-[#25D366] px-8 py-4 font-heading text-lg font-bold hover:bg-iron-black hover:text-white transition-colors clip-edge shrink-0 shadow-lg">
+                OPEN WHATSAPP
+            </a>
+        </div>
+    </section>
+
+    <section class="py-24 bg-iron-black border-y border-white/5">
+        <div class="max-w-3xl mx-auto px-6">
+            <h2 class="text-4xl font-heading font-bold mb-12 text-center text-white">VISIT <span class="text-iron-neon">FAQ</span></h2>
+            
+            <div class="space-y-4">
+                <div class="border border-iron-gray bg-iron-dark">
+                    <button class="accordion-btn w-full px-6 py-5 flex justify-between items-center hover:text-iron-neon transition-colors focus:outline-none">
+                        <span class="font-heading text-xl font-bold tracking-wider text-left">Do I need an appointment for a gym tour?</span>
+                        <i class="fa-solid fa-plus text-iron-neon transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content bg-iron-black px-6">
+                        <p class="text-gray-400 pb-5 font-body text-sm leading-relaxed">
+                            No appointment is necessary! Walk in anytime between 8 AM and 9 PM, and our front desk staff will be happy to give you a complete tour of the facility and discuss membership options.
+                        </p>
+                    </div>
+                </div>
+                <div class="border border-iron-gray bg-iron-dark">
+                    <button class="accordion-btn w-full px-6 py-5 flex justify-between items-center hover:text-iron-neon transition-colors focus:outline-none">
+                        <span class="font-heading text-xl font-bold tracking-wider text-left">Is parking available at both branches?</span>
+                        <i class="fa-solid fa-plus text-iron-neon transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content bg-iron-black px-6">
+                        <p class="text-gray-400 pb-5 font-body text-sm leading-relaxed">
+                            Yes. The Banani HQ has dedicated underground parking for members. The Dhanmondi branch has reserved street-side parking guarded by our security team.
+                        </p>
+                    </div>
+                </div>
+                <div class="border border-iron-gray bg-iron-dark">
+                    <button class="accordion-btn w-full px-6 py-5 flex justify-between items-center hover:text-iron-neon transition-colors focus:outline-none">
+                        <span class="font-heading text-xl font-bold tracking-wider text-left">Do you have separate timings for females?</span>
+                        <i class="fa-solid fa-plus text-iron-neon transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content bg-iron-black px-6">
+                        <p class="text-gray-400 pb-5 font-body text-sm leading-relaxed">
+                            Our main gym floor is unisex and open to all. However, we have dedicated female-only group classes (Yoga & Light Cardio) and female personal trainers available upon request.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-iron-dark">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h3 class="text-iron-neon tracking-widest mb-4">JOIN THE COMMUNITY</h3>
+            <div class="flex justify-center gap-6 mb-8">
+                <a href="#" class="text-gray-400 hover:text-iron-neon text-4xl transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="text-gray-400 hover:text-iron-neon text-4xl transition-colors"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#" class="text-gray-400 hover:text-iron-neon text-4xl transition-colors"><i class="fa-brands fa-tiktok"></i></a>
+            </div>
+            <p class="text-white font-heading text-xl mb-8">Tag <span class="text-iron-neon">@IroncoreBD</span> to be featured.</p>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=300" class="w-full h-48 object-cover grayscale hover:grayscale-0 transition-all cursor-pointer">
+                <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=300" class="w-full h-48 object-cover grayscale hover:grayscale-0 transition-all cursor-pointer">
+                <img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?q=80&w=300" class="w-full h-48 object-cover grayscale hover:grayscale-0 transition-all cursor-pointer">
+                <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=300" class="w-full h-48 object-cover grayscale hover:grayscale-0 transition-all cursor-pointer">
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-[url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=2070')] bg-cover bg-center relative">
+        <div class="absolute inset-0 bg-iron-black/80"></div>
+        <div class="max-w-3xl mx-auto px-6 text-center relative z-10">
+            <h2 class="text-5xl md:text-6xl font-heading font-bold text-white mb-6">READY TO <span class="text-iron-neon">START?</span></h2>
+            <p class="text-gray-300 text-lg mb-10 font-body">Don't wait for Monday. The best time to start was a year ago. The second best time is right now.</p>
+            <a href="membership.html" class="bg-iron-neon text-iron-black font-heading px-12 py-5 text-2xl font-bold hover:bg-white transition-all transform hover:scale-105 inline-block clip-edge glow-box">
+                VIEW PRICING
+            </a>
+        </div>
+    </section>
+
+    <footer class="bg-iron-black border-t border-white/10 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+            <div>
+                <a href="index.html" class="text-3xl font-heading font-bold tracking-wider flex items-center gap-2 mb-6">
+                    <i class="fa-solid fa-dumbbell text-iron-neon"></i>
+                    IRON<span class="text-iron-neon">CORE</span>
+                </a>
+                <p class="text-gray-400 font-body text-sm mb-6">
+                    Dhaka's premium hardcore fitness facility. We build bodies, discipline, and strong minds. 
+                </p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 bg-iron-dark flex items-center justify-center text-iron-neon hover:bg-iron-neon hover:text-black transition"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 bg-iron-dark flex items-center justify-center text-iron-neon hover:bg-iron-neon hover:text-black transition"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-10 h-10 bg-iron-dark flex items-center justify-center text-iron-neon hover:bg-iron-neon hover:text-black transition"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="text-white font-heading text-xl mb-6 uppercase">Quick Links</h4>
+                <ul class="space-y-3 text-gray-400 font-body text-sm">
+                    <li><a href="about.html" class="hover:text-iron-neon transition">About Us</a></li>
+                    <li><a href="classes.html" class="hover:text-iron-neon transition">Class Schedule</a></li>
+                    <li><a href="trainers.html" class="hover:text-iron-neon transition">Our Trainers</a></li>
+                    <li><a href="membership.html" class="hover:text-iron-neon transition">Pricing & Plans</a></li>
+                    <li><a href="tools.html" class="hover:text-iron-neon transition">BMI Calculator</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-white font-heading text-xl mb-6 uppercase">Find Us</h4>
+                <ul class="space-y-4 text-gray-400 font-body text-sm">
+                    <li class="flex gap-3">
+                        <i class="fa-solid fa-location-dot text-iron-neon mt-1"></i>
+                        <span>House 42, Road 11, Block F<br>Banani, Dhaka 1213</span>
+                    </li>
+                    <li class="flex gap-3 items-center">
+                        <i class="fa-solid fa-phone text-iron-neon"></i>
+                        <span>+880 1711 223344</span>
+                    </li>
+                    <li class="flex gap-3 items-center">
+                        <i class="fa-solid fa-envelope text-iron-neon"></i>
+                        <span>join@ironcore.com.bd</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-white font-heading text-xl mb-6 uppercase">Newsletter</h4>
+                <p class="text-gray-400 font-body text-sm mb-4">Subscribe for workout tips and special offers.</p>
+                <form class="flex" onsubmit="event.preventDefault(); alert('Subscribed successfully!');">
+                    <input type="email" required placeholder="Email Address" class="bg-iron-dark border border-iron-gray p-3 text-white outline-none w-full focus:border-iron-neon text-sm">
+                    <button type="submit" class="bg-iron-neon text-iron-black px-4 font-heading font-bold hover:bg-white transition"><i class="fa-solid fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="border-t border-white/10 pt-8 text-center text-gray-500 font-body text-xs">
+            <p>&copy; 2026 IRONCORE Fitness Bangladesh. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <div id="toast" class="fixed bottom-6 right-6 bg-iron-neon text-iron-black p-4 font-heading font-bold z-[70] shadow-2xl flex items-center gap-3">
+        <i class="fa-solid fa-paper-plane text-xl"></i>
+        <span>TRANSMISSION SENT! WE WILL CONTACT YOU SOON.</span>
+    </div>
+
+    <script>
+        // 1. Branch Data & Toggle Logic
+        const branchData = {
+            banani: {
+                title: "BANANI HEADQUARTERS",
+                address: "House 42, Road 11, Block F, Banani, Dhaka 1213",
+                hours: "Sat-Thu: 6 AM - 11 PM<br>Fri: 8 AM - 10 PM",
+                phone: "+880 1711 223344",
+                email: "banani@ironcore.com.bd",
+                mapImg: "https://images.unsplash.com/photo-1524869879029-cbbe66dd4105?q=80&w=800" // Simulating map/building image
+            },
+            dhanmondi: {
+                title: "DHANMONDI BRANCH",
+                address: "Satmasjid Road, Near Abahani Field, Dhanmondi, Dhaka 1209",
+                hours: "Sat-Thu: 6 AM - 10 PM<br>Fri: 8 AM - 8 PM",
+                phone: "+880 1722 334455",
+                email: "dhanmondi@ironcore.com.bd",
+                mapImg: "https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=800"
+            }
+        };
+
+        function renderBranch(key) {
+            const data = branchData[key];
+            const content = `
+                <div class="bg-iron-dark p-8 border border-iron-gray animate-[fadeIn_0.5s_ease-out]">
+                    <h3 class="text-3xl font-heading font-bold text-white mb-6 border-l-4 border-iron-neon pl-4">${data.title}</h3>
+                    
+                    <div class="space-y-6">
+                        <div class="flex gap-4">
+                            <i class="fa-solid fa-location-dot text-iron-neon text-xl mt-1"></i>
+                            <div>
+                                <h4 class="font-heading text-lg text-white mb-1">ADDRESS</h4>
+                                <p class="text-gray-400 font-body">${data.address}</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <i class="fa-solid fa-clock text-iron-neon text-xl mt-1"></i>
+                            <div>
+                                <h4 class="font-heading text-lg text-white mb-1">WORKING HOURS</h4>
+                                <p class="text-gray-400 font-body">${data.hours}</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <i class="fa-solid fa-phone text-iron-neon text-xl mt-1"></i>
+                            <div>
+                                <h4 class="font-heading text-lg text-white mb-1">CONTACT</h4>
+                                <p class="text-gray-400 font-body">${data.phone}</p>
+                                <p class="text-gray-400 font-body">${data.email}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative h-64 md:h-auto border-4 border-iron-gray animate-[fadeIn_0.5s_ease-out]">
+                    <img src="${data.mapImg}" alt="Branch View" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500">
+                    <div class="absolute bottom-4 left-4 bg-iron-black px-4 py-2 border border-iron-neon flex items-center gap-2 text-iron-neon font-heading font-bold">
+                        <i class="fa-solid fa-map-location-dot"></i> VIEW ON MAP
+                    </div>
+                </div>
+            `;
+            document.getElementById('branch-content').innerHTML = content;
+        }
+
+        function switchBranch(key) {
+            document.querySelectorAll('.branch-tab').forEach(btn => {
+                btn.classList.remove('active', 'border-iron-neon', 'text-iron-black', 'bg-iron-neon');
+                btn.classList.add('border-iron-gray', 'text-white', 'bg-transparent');
+            });
+            
+            const activeBtn = document.getElementById(`btn-${key}`);
+            activeBtn.classList.remove('border-iron-gray', 'text-white', 'bg-transparent');
+            activeBtn.classList.add('active', 'border-iron-neon', 'text-iron-black', 'bg-iron-neon');
+            
+            renderBranch(key);
+        }
+
+        // Initialize default branch
+        document.addEventListener('DOMContentLoaded', () => {
+            renderBranch('banani');
+        });
+
+        // 2. Form Submission & Validation Logic
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const form = this;
+            const loader = document.getElementById('form-loader');
+            const submitBtn = form.querySelector('button[type="submit"]');
+            
+            // Show loading state
+            loader.classList.remove('hidden');
+            submitBtn.disabled = true;
+            
+            // Simulate network request
+            setTimeout(() => {
+                loader.classList.add('hidden');
+                form.reset();
+                submitBtn.disabled = false;
+                
+                // Show toast
+                const toast = document.getElementById('toast');
+                toast.classList.add('show');
+                
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 4000);
+                
+            }, 1500);
+        });
+
+        // 3. FAQ Accordion Logic
+        const accordionBtns = document.querySelectorAll('.accordion-btn');
+        accordionBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const content = this.nextElementSibling;
+                const icon = this.querySelector('i');
+                
+                // Close others
+                accordionBtns.forEach(otherBtn => {
+                    if (otherBtn !== btn) {
+                        otherBtn.nextElementSibling.classList.remove('open');
+                        otherBtn.querySelector('i').classList.remove('fa-minus');
+                        otherBtn.querySelector('i').classList.add('fa-plus');
+                    }
+                });
+
+                // Toggle current
+                content.classList.toggle('open');
+                if (content.classList.contains('open')) {
+                    icon.classList.remove('fa-plus');
+                    icon.classList.add('fa-minus');
+                } else {
+                    icon.classList.remove('fa-minus');
+                    icon.classList.add('fa-plus');
+                }
+            });
+        });
+
+        // 4. Navbar Scroll Effect & Mobile Menu
+        const navbar = document.getElementById('navbar');
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('py-1');
+                navbar.classList.remove('py-2');
+            } else {
+                navbar.classList.add('py-2');
+                navbar.classList.remove('py-1');
+            }
+        });
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+            const icon = mobileBtn.querySelector('i');
+            if(mobileMenu.classList.contains('hidden')){
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            }
+        });
+    </script>
+</body>
+</html>

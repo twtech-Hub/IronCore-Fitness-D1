@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Membership | IRONCORE Fitness</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        iron: {
+                            black: '#09090b',
+                            dark: '#18181b',
+                            gray: '#27272a',
+                            neon: '#ccff00', // Volt / Neon Yellow
+                            white: '#fafafa'
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['"Oswald"', 'sans-serif'],
+                        body: ['"Roboto"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #09090b; color: #fafafa; font-family: 'Roboto', sans-serif; overflow-x: hidden; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Oswald', sans-serif; text-transform: uppercase; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #09090b; }
+        ::-webkit-scrollbar-thumb { background: #ccff00; }
+
+        /* Neon Glow Utility */
+        .glow-text { text-shadow: 0 0 10px rgba(204, 255, 0, 0.7); }
+        .glow-box { box-shadow: 0 0 20px rgba(204, 255, 0, 0.2); }
+        .glow-box:hover { box-shadow: 0 0 30px rgba(204, 255, 0, 0.5); }
+
+        /* Image Overlay */
+        .img-overlay { position: relative; }
+        .img-overlay::after {
+            content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(9,9,11,1) 0%, rgba(9,9,11,0.4) 100%);
+        }
+        
+        /* Clip Path */
+        .clip-edge { clip-path: polygon(0 0, 100% 0, 95% 100%, 0% 100%); }
+
+        /* Custom Toggle Switch */
+        .toggle-checkbox:checked { right: 0; border-color: #ccff00; }
+        .toggle-checkbox:checked + .toggle-label { background-color: #ccff00; }
+        .toggle-checkbox:checked + .toggle-label:after { transform: translateX(100%); border-color: #09090b; }
+
+        /* Accordion transition */
+        .accordion-content { transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out; max-height: 0; opacity: 0; overflow: hidden; }
+        .accordion-content.open { max-height: 300px; opacity: 1; }
+    </style>
+</head>
+<body class="selection:bg-iron-neon selection:text-iron-black relative">
+
+    <nav id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300 bg-iron-black shadow-lg border-b border-white/5 py-2">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <a href="index.html" class="text-3xl font-heading font-bold tracking-wider flex items-center gap-2">
+                <i class="fa-solid fa-dumbbell text-iron-neon"></i>
+                IRON<span class="text-iron-neon">CORE</span>
+            </a>
+
+            <ul class="hidden lg:flex items-center gap-8 font-heading tracking-wider text-lg">
+                <li><a href="index.html" class="hover:text-iron-neon transition-colors">HOME</a></li>
+                <li><a href="about.html" class="hover:text-iron-neon transition-colors">ABOUT</a></li>
+                <li><a href="classes.html" class="hover:text-iron-neon transition-colors">CLASSES</a></li>
+                <li><a href="trainers.html" class="hover:text-iron-neon transition-colors">TRAINERS</a></li>
+                <li><a href="schedule.html" class="hover:text-iron-neon transition-colors">SCHEDULE</a></li>
+                <li><a href="membership.html" class="text-iron-neon border-b-2 border-iron-neon pb-1">PRICING</a></li>
+                <li><a href="tools.html" class="hover:text-iron-neon transition-colors">TOOLS</a></li>
+            </ul>
+
+            <div class="flex items-center gap-6">
+                <a href="contact.html" class="hidden md:block bg-iron-neon text-iron-black font-heading px-6 py-2 text-lg font-bold hover:bg-white transition-colors clip-edge">
+                    JOIN NOW
+                </a>
+                <button id="mobile-menu-btn" class="lg:hidden text-iron-neon text-3xl">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-iron-dark border-b border-iron-neon/20 flex-col items-center py-6 gap-4 font-heading text-xl shadow-2xl">
+            <a href="index.html" class="hover:text-iron-neon">HOME</a>
+            <a href="about.html" class="hover:text-iron-neon">ABOUT</a>
+            <a href="classes.html" class="hover:text-iron-neon">CLASSES</a>
+            <a href="trainers.html" class="hover:text-iron-neon">TRAINERS</a>
+            <a href="schedule.html" class="hover:text-iron-neon">SCHEDULE</a>
+            <a href="membership.html" class="text-iron-neon">PRICING</a>
+            <a href="tools.html" class="hover:text-iron-neon">TOOLS</a>
+            <a href="contact.html" class="bg-iron-neon text-iron-black px-8 py-3 mt-4">JOIN NOW</a>
+        </div>
+    </nav>
+
+    <header class="relative pt-32 pb-24 px-6 bg-iron-black text-center border-b border-white/5 img-overlay">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?q=80&w=2069" class="w-full h-full object-cover opacity-30 grayscale">
+        </div>
+        <div class="max-w-4xl mx-auto relative z-10 pt-10">
+            <span class="text-iron-neon font-heading tracking-[0.3em] text-sm md:text-xl mb-4 block"><i class="fa-solid fa-money-bill-wave mr-2"></i> INVEST IN YOURSELF</span>
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-heading font-bold uppercase mb-6">
+                COMMIT TO <span class="text-transparent bg-clip-text bg-gradient-to-r from-iron-neon to-white">GREATNESS.</span>
+            </h1>
+            <p class="text-gray-400 font-body text-lg md:text-xl max-w-2xl mx-auto">
+                No hidden fees. No complicated contracts. Just straightforward access to Dhaka's elite fitness facility. Choose your path.
+            </p>
+        </div>
+    </header>
+
+    <section class="py-12 bg-iron-dark border-b border-white/5 sticky top-[72px] z-40 shadow-lg">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col items-center">
+            <div class="flex items-center gap-4 bg-iron-black p-2 rounded-full border border-iron-gray">
+                <span class="font-heading tracking-widest text-white" id="monthly-label">MONTHLY</span>
+                
+                <label class="relative inline-block w-16 h-8 cursor-pointer">
+                    <input type="checkbox" id="billing-toggle" class="sr-only peer">
+                    <span class="absolute inset-0 bg-iron-gray rounded-full transition-colors duration-300 peer-checked:bg-iron-neon"></span>
+                    <span class="absolute left-1 top-1 w-6 h-6 bg-white rounded-full transition-transform duration-300 peer-checked:translate-x-8 peer-checked:bg-iron-black"></span>
+                </label>
+
+                <span class="font-heading tracking-widest text-gray-500" id="yearly-label">YEARLY <span class="text-iron-neon text-xs ml-1">(SAVE 20%)</span></span>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-iron-black">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-8 items-center max-w-6xl mx-auto">
+                
+                <div class="bg-iron-dark p-8 border border-iron-gray hover:border-white transition-colors relative">
+                    <h4 class="text-3xl font-heading font-bold mb-2">BASIC</h4>
+                    <p class="text-gray-400 mb-6 font-body text-sm h-10">Essential gym access for the self-guided athlete.</p>
+                    
+                    <div class="mb-8">
+                        <span class="text-5xl font-heading font-bold text-white price-display" data-monthly="5,000" data-yearly="48,000">৳5,000</span>
+                        <span class="text-gray-500 font-heading tracking-wider duration-display">/ MONTH</span>
+                    </div>
+
+                    <ul class="space-y-4 font-body text-sm text-gray-300 mb-8 h-48">
+                        <li><i class="fa-solid fa-check text-iron-neon mr-3"></i> 24/7 Access to Gym Floor</li>
+                        <li><i class="fa-solid fa-check text-iron-neon mr-3"></i> Locker & Shower Facilities</li>
+                        <li><i class="fa-solid fa-check text-iron-neon mr-3"></i> 1 Free PT Assessment</li>
+                        <li class="opacity-30"><i class="fa-solid fa-xmark mr-3"></i> Group Classes Access</li>
+                        <li class="opacity-30"><i class="fa-solid fa-xmark mr-3"></i> Sauna & Ice Bath</li>
+                    </ul>
+                    <a href="contact.html" class="block text-center w-full border-2 border-white text-white py-4 font-heading font-bold hover:bg-white hover:text-black transition-colors clip-edge">SELECT BASIC</a>
+                </div>
+
+                <div class="bg-iron-dark p-10 border-2 border-iron-neon relative glow-box transform md:scale-105 z-10">
+                    <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-iron-neon text-iron-black font-bold px-6 py-1 text-sm font-heading tracking-widest">THE IRON STANDARD</div>
+                    <h4 class="text-3xl font-heading font-bold text-iron-neon mb-2 mt-4">IRON PRO</h4>
+                    <p class="text-gray-400 mb-6 font-body text-sm h-10">Full facility access including high-intensity classes.</p>
+                    
+                    <div class="mb-8">
+                        <span class="text-5xl font-heading font-bold text-iron-neon price-display" data-monthly="8,000" data-yearly="76,000">৳8,000</span>
+                        <span class="text-gray-500 font-heading tracking-wider duration-display">/ MONTH</span>
+                    </div>
+
+                    <ul class="space-y-4 font-body text-sm text-gray-300 mb-8 h-48">
+                        <li><i class="fa-solid fa-check text-iron-neon mr-3"></i> 24/7 Access to Gym Floor</li>
+                        <li><i class="fa-solid fa-check text-iron-neon mr-3"></i> Premium Locker & Towel Service</li>
+                        <li><i class="fa-solid fa-check text-iron-neon mr-3"></i> Unlimited Group Classes (HIIT, Yoga)</li>
+                        <li><i class="fa-solid fa-check text-iron-neon mr-3"></i> Sauna Access</li>
+                        <li class="opacity-30"><i class="fa-solid fa-xmark mr-3"></i> Dedicated Personal Trainer</li>
+                    </ul>
+                    <a href="contact.html" class="block text-center w-full bg-iron-neon text-iron-black py-5 text-lg font-heading font-bold hover:bg-white transition-colors clip-edge">SELECT PRO</a>
+                </div>
+
+                <div class="bg-iron-dark p-8 border border-iron-gray hover:border-white transition-colors relative">
+                    <h4 class="text-3xl font-heading font-bold mb-2 text-white">ELITE VIP</h4>
+                    <p class="text-gray-400 mb-6 font-body text-sm h-10">The ultimate fitness concierge experience.</p>
+                    
+                    <div class="mb-8">
+                        <span class="text-5xl font-heading font-bold text-white price-display" data-monthly="15,000" data-yearly="144,000">৳15,000</span>
+                        <span class="text-gray-500 font-heading tracking-wider duration-display">/ MONTH</span>
+                    </div>
+
+                    <ul class="space-y-4 font-body text-sm text-gray-300 mb-8 h-48">
+                        <li><i class="fa-solid fa-check text-iron-neon mr-3"></i> Everything in Pro</li>
+                        <li><i class="fa-solid fa-check text-iron-neon mr-3"></i> 8 Personal Training Sessions/mo</li>
+                        <li><i class="fa-solid fa-check text-iron-neon mr-3"></i> Custom Nutrition Protocols</li>
+                        <li><i class="fa-solid fa-check text-iron-neon mr-3"></i> Ice Bath Recovery Zone</li>
+                        <li><i class="fa-solid fa-check text-iron-neon mr-3"></i> Dedicated VIP Parking</li>
+                    </ul>
+                    <a href="contact.html" class="block text-center w-full border-2 border-white text-white py-4 font-heading font-bold hover:bg-white hover:text-black transition-colors clip-edge">SELECT ELITE</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-iron-neon text-iron-black border-y border-white/10">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-8">
+            <div>
+                <h3 class="text-3xl font-heading font-bold mb-2">CORPORATE / SQUAD COMBAT</h3>
+                <p class="font-body font-bold opacity-80 max-w-xl">Is your office in Banani or Gulshan? Get your team in shape. Register 5 or more members to unlock a flat 20% discount on IRON PRO memberships.</p>
+            </div>
+            <a href="contact.html" class="bg-iron-black text-iron-neon px-8 py-4 font-heading text-lg font-bold hover:bg-white hover:text-black transition-colors shrink-0 clip-edge">
+                INQUIRE FOR TEAMS
+            </a>
+        </div>
+    </section>
+
+    <section class="py-24 bg-iron-dark">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-4xl font-heading font-bold mb-12 text-center text-white">COMPARE <span class="text-iron-neon">PLANS</span></h2>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse min-w-[600px]">
+                    <thead>
+                        <tr class="font-heading text-xl border-b-2 border-iron-neon">
+                            <th class="py-4 px-6 text-gray-400">FEATURES</th>
+                            <th class="py-4 px-6 text-white text-center">BASIC</th>
+                            <th class="py-4 px-6 text-iron-neon text-center bg-iron-black">PRO</th>
+                            <th class="py-4 px-6 text-white text-center">ELITE VIP</th>
+                        </tr>
+                    </thead>
+                    <tbody class="font-body text-sm text-gray-300">
+                        <tr class="border-b border-iron-gray hover:bg-iron-black transition-colors">
+                            <td class="py-4 px-6 font-bold">24/7 Floor Access</td>
+                            <td class="py-4 px-6 text-center"><i class="fa-solid fa-check text-iron-neon text-lg"></i></td>
+                            <td class="py-4 px-6 text-center bg-iron-black"><i class="fa-solid fa-check text-iron-neon text-lg"></i></td>
+                            <td class="py-4 px-6 text-center"><i class="fa-solid fa-check text-iron-neon text-lg"></i></td>
+                        </tr>
+                        <tr class="border-b border-iron-gray hover:bg-iron-black transition-colors">
+                            <td class="py-4 px-6 font-bold">Cardio & Free Weights</td>
+                            <td class="py-4 px-6 text-center"><i class="fa-solid fa-check text-iron-neon text-lg"></i></td>
+                            <td class="py-4 px-6 text-center bg-iron-black"><i class="fa-solid fa-check text-iron-neon text-lg"></i></td>
+                            <td class="py-4 px-6 text-center"><i class="fa-solid fa-check text-iron-neon text-lg"></i></td>
+                        </tr>
+                        <tr class="border-b border-iron-gray hover:bg-iron-black transition-colors">
+                            <td class="py-4 px-6 font-bold">Locker & Showers</td>
+                            <td class="py-4 px-6 text-center">Standard</td>
+                            <td class="py-4 px-6 text-center bg-iron-black text-iron-neon font-bold">Premium + Towel</td>
+                            <td class="py-4 px-6 text-center text-white font-bold">Premium + Towel</td>
+                        </tr>
+                        <tr class="border-b border-iron-gray hover:bg-iron-black transition-colors">
+                            <td class="py-4 px-6 font-bold">Group Classes</td>
+                            <td class="py-4 px-6 text-center text-gray-600"><i class="fa-solid fa-xmark text-lg"></i></td>
+                            <td class="py-4 px-6 text-center bg-iron-black"><i class="fa-solid fa-check text-iron-neon text-lg"></i></td>
+                            <td class="py-4 px-6 text-center"><i class="fa-solid fa-check text-iron-neon text-lg"></i></td>
+                        </tr>
+                        <tr class="border-b border-iron-gray hover:bg-iron-black transition-colors">
+                            <td class="py-4 px-6 font-bold">Sauna Access</td>
+                            <td class="py-4 px-6 text-center text-gray-600"><i class="fa-solid fa-xmark text-lg"></i></td>
+                            <td class="py-4 px-6 text-center bg-iron-black"><i class="fa-solid fa-check text-iron-neon text-lg"></i></td>
+                            <td class="py-4 px-6 text-center"><i class="fa-solid fa-check text-iron-neon text-lg"></i></td>
+                        </tr>
+                        <tr class="border-b border-iron-gray hover:bg-iron-black transition-colors">
+                            <td class="py-4 px-6 font-bold">1-on-1 PT Sessions</td>
+                            <td class="py-4 px-6 text-center text-gray-600"><i class="fa-solid fa-xmark text-lg"></i></td>
+                            <td class="py-4 px-6 text-center bg-iron-black text-gray-600"><i class="fa-solid fa-xmark text-lg"></i></td>
+                            <td class="py-4 px-6 text-center font-bold text-white">8 per Month</td>
+                        </tr>
+                        <tr class="border-b border-iron-gray hover:bg-iron-black transition-colors">
+                            <td class="py-4 px-6 font-bold">Nutrition Plan</td>
+                            <td class="py-4 px-6 text-center text-gray-600"><i class="fa-solid fa-xmark text-lg"></i></td>
+                            <td class="py-4 px-6 text-center bg-iron-black text-gray-600"><i class="fa-solid fa-xmark text-lg"></i></td>
+                            <td class="py-4 px-6 text-center"><i class="fa-solid fa-check text-iron-neon text-lg"></i></td>
+                        </tr>
+                        <tr class="border-b border-iron-gray hover:bg-iron-black transition-colors">
+                            <td class="py-4 px-6 font-bold">Ice Bath Recovery</td>
+                            <td class="py-4 px-6 text-center text-gray-600"><i class="fa-solid fa-xmark text-lg"></i></td>
+                            <td class="py-4 px-6 text-center bg-iron-black text-gray-600"><i class="fa-solid fa-xmark text-lg"></i></td>
+                            <td class="py-4 px-6 text-center"><i class="fa-solid fa-check text-iron-neon text-lg"></i></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-iron-black border-y border-white/5 relative overflow-hidden">
+        <div class="absolute right-0 bottom-0 w-1/2 h-full bg-iron-neon/5 blur-[100px] z-0"></div>
+        <div class="max-w-5xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center relative z-10">
+            <div>
+                <h3 class="text-iron-neon tracking-widest mb-2">NOT CONVINCED?</h3>
+                <h2 class="text-4xl md:text-5xl font-heading font-bold text-white mb-6">CLAIM YOUR <br>1-DAY <span class="text-gray-500">PASS</span></h2>
+                <p class="text-gray-400 font-body mb-6">
+                    Experience the IRONCORE standard absolutely free for one day. Try the equipment, meet the trainers, and feel the energy.
+                </p>
+                <ul class="text-gray-300 font-body space-y-2 font-bold">
+                    <li><i class="fa-solid fa-check text-iron-neon mr-2"></i> No credit card required.</li>
+                    <li><i class="fa-solid fa-check text-iron-neon mr-2"></i> Valid for any branch (Banani/Dhanmondi).</li>
+                </ul>
+            </div>
+            <div class="bg-iron-dark p-8 border border-iron-gray glow-box">
+                <form class="space-y-4" onsubmit="event.preventDefault(); alert('Pass claimed! Check your SMS/Email.');">
+                    <input type="text" required placeholder="Full Name" class="w-full bg-iron-black border border-iron-gray p-4 text-white focus:border-iron-neon outline-none text-sm font-body">
+                    <input type="tel" required placeholder="Phone Number (01X...)" class="w-full bg-iron-black border border-iron-gray p-4 text-white focus:border-iron-neon outline-none text-sm font-body">
+                    <input type="email" required placeholder="Email Address" class="w-full bg-iron-black border border-iron-gray p-4 text-white focus:border-iron-neon outline-none text-sm font-body">
+                    <button type="submit" class="w-full bg-iron-neon text-iron-black py-4 font-heading text-lg font-bold hover:bg-white transition-colors clip-edge mt-4">
+                        SEND MY PASS
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-iron-dark">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <h2 class="text-3xl font-heading font-bold mb-12 text-white">IRONCORE <span class="text-iron-neon">MEMBER PERKS</span></h2>
+            <p class="text-gray-400 font-body max-w-2xl mx-auto mb-12">Show your digital membership card at our local partner outlets in Dhaka to receive exclusive lifestyle discounts.</p>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="border border-iron-gray bg-iron-black p-6 flex flex-col items-center justify-center">
+                    <h4 class="text-white font-heading text-xl mb-1">MyProtein BD</h4>
+                    <p class="text-iron-neon font-bold text-2xl font-heading">15% OFF</p>
+                    <p class="text-xs text-gray-500 mt-2">All Supplements</p>
+                </div>
+                <div class="border border-iron-gray bg-iron-black p-6 flex flex-col items-center justify-center">
+                    <h4 class="text-white font-heading text-xl mb-1">Under Armour</h4>
+                    <p class="text-iron-neon font-bold text-2xl font-heading">10% OFF</p>
+                    <p class="text-xs text-gray-500 mt-2">Banani Outlet</p>
+                </div>
+                <div class="border border-iron-gray bg-iron-black p-6 flex flex-col items-center justify-center">
+                    <h4 class="text-white font-heading text-xl mb-1">Green Cafe</h4>
+                    <p class="text-iron-neon font-bold text-2xl font-heading">20% OFF</p>
+                    <p class="text-xs text-gray-500 mt-2">Healthy Meals</p>
+                </div>
+                <div class="border border-iron-gray bg-iron-black p-6 flex flex-col items-center justify-center">
+                    <h4 class="text-white font-heading text-xl mb-1">Physio+ Clinic</h4>
+                    <p class="text-iron-neon font-bold text-2xl font-heading">FREE</p>
+                    <p class="text-xs text-gray-500 mt-2">1st Consultation</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-iron-black">
+        <div class="max-w-3xl mx-auto px-6">
+            <h2 class="text-4xl font-heading font-bold mb-12 text-center text-white">MEMBERSHIP <span class="text-iron-neon">FAQ</span></h2>
+            
+            <div class="space-y-4">
+                <div class="border border-iron-gray bg-iron-dark">
+                    <button class="accordion-btn w-full px-6 py-5 flex justify-between items-center hover:text-iron-neon transition-colors focus:outline-none">
+                        <span class="font-heading text-xl font-bold tracking-wider text-left">Can I freeze my membership during Ramadan or Eid?</span>
+                        <i class="fa-solid fa-plus text-iron-neon transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content bg-iron-black px-6">
+                        <p class="text-gray-400 pb-5 font-body text-sm leading-relaxed">
+                            Yes. All yearly members can freeze their membership for up to 30 days per calendar year without any extra charge. Perfect for Ramadan or long vacations.
+                        </p>
+                    </div>
+                </div>
+                <div class="border border-iron-gray bg-iron-dark">
+                    <button class="accordion-btn w-full px-6 py-5 flex justify-between items-center hover:text-iron-neon transition-colors focus:outline-none">
+                        <span class="font-heading text-xl font-bold tracking-wider text-left">What are the payment methods accepted?</span>
+                        <i class="fa-solid fa-plus text-iron-neon transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content bg-iron-black px-6">
+                        <p class="text-gray-400 pb-5 font-body text-sm leading-relaxed">
+                            We accept Bkash, Nagad, Visa, Mastercard, and direct bank transfers. We also offer 0% EMI for up to 6 months on Yearly plans through specific bank credit cards (City Bank, BRAC, EBL).
+                        </p>
+                    </div>
+                </div>
+                <div class="border border-iron-gray bg-iron-dark">
+                    <button class="accordion-btn w-full px-6 py-5 flex justify-between items-center hover:text-iron-neon transition-colors focus:outline-none">
+                        <span class="font-heading text-xl font-bold tracking-wider text-left">Is there an admission or joining fee?</span>
+                        <i class="fa-solid fa-plus text-iron-neon transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content bg-iron-black px-6">
+                        <p class="text-gray-400 pb-5 font-body text-sm leading-relaxed">
+                            There is a one-time admission fee of ৳2,000 for the Basic plan to issue your RFID access card and process your biometric data. This fee is completely waived for IRON PRO and ELITE VIP members.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-iron-neon text-iron-black relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between relative z-10">
+            <div class="md:w-1/2 mb-8 md:mb-0">
+                <h2 class="text-4xl font-heading font-bold mb-4 uppercase">Manage Your Membership</h2>
+                <p class="font-body text-lg mb-8 opacity-90 font-bold">Download the app to renew your plan, track attendance, and freeze your account instantly.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="bg-iron-black text-white px-6 py-3 font-heading flex items-center gap-3 hover:bg-gray-800 transition"><i class="fa-brands fa-apple text-2xl"></i> App Store</a>
+                    <a href="#" class="bg-iron-black text-white px-6 py-3 font-heading flex items-center gap-3 hover:bg-gray-800 transition"><i class="fa-brands fa-google-play text-2xl"></i> Google Play</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-iron-black border-t border-white/10 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+            <div>
+                <a href="index.html" class="text-3xl font-heading font-bold tracking-wider flex items-center gap-2 mb-6">
+                    <i class="fa-solid fa-dumbbell text-iron-neon"></i>
+                    IRON<span class="text-iron-neon">CORE</span>
+                </a>
+                <p class="text-gray-400 font-body text-sm mb-6">
+                    Dhaka's premium hardcore fitness facility. We build bodies, discipline, and strong minds. 
+                </p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 bg-iron-dark flex items-center justify-center text-iron-neon hover:bg-iron-neon hover:text-black transition"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 bg-iron-dark flex items-center justify-center text-iron-neon hover:bg-iron-neon hover:text-black transition"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-10 h-10 bg-iron-dark flex items-center justify-center text-iron-neon hover:bg-iron-neon hover:text-black transition"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="text-white font-heading text-xl mb-6 uppercase">Quick Links</h4>
+                <ul class="space-y-3 text-gray-400 font-body text-sm">
+                    <li><a href="about.html" class="hover:text-iron-neon transition">About Us</a></li>
+                    <li><a href="classes.html" class="hover:text-iron-neon transition">Class Schedule</a></li>
+                    <li><a href="trainers.html" class="hover:text-iron-neon transition">Our Trainers</a></li>
+                    <li><a href="membership.html" class="text-iron-neon transition">Pricing & Plans</a></li>
+                    <li><a href="tools.html" class="hover:text-iron-neon transition">BMI Calculator</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-white font-heading text-xl mb-6 uppercase">Find Us</h4>
+                <ul class="space-y-4 text-gray-400 font-body text-sm">
+                    <li class="flex gap-3">
+                        <i class="fa-solid fa-location-dot text-iron-neon mt-1"></i>
+                        <span>House 42, Road 11, Block F<br>Banani, Dhaka 1213</span>
+                    </li>
+                    <li class="flex gap-3 items-center">
+                        <i class="fa-solid fa-phone text-iron-neon"></i>
+                        <span>+880 1711 223344</span>
+                    </li>
+                    <li class="flex gap-3 items-center">
+                        <i class="fa-solid fa-envelope text-iron-neon"></i>
+                        <span>join@ironcore.com.bd</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-white font-heading text-xl mb-6 uppercase">Newsletter</h4>
+                <p class="text-gray-400 font-body text-sm mb-4">Subscribe for workout tips and special offers.</p>
+                <form class="flex" onsubmit="event.preventDefault(); alert('Subscribed successfully!');">
+                    <input type="email" required placeholder="Email Address" class="bg-iron-dark border border-iron-gray p-3 text-white outline-none w-full focus:border-iron-neon text-sm">
+                    <button type="submit" class="bg-iron-neon text-iron-black px-4 font-heading font-bold hover:bg-white transition"><i class="fa-solid fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="border-t border-white/10 pt-8 text-center text-gray-500 font-body text-xs">
+            <p>&copy; 2026 IRONCORE Fitness Bangladesh. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Pricing Toggle Logic
+        const billingToggle = document.getElementById('billing-toggle');
+        const priceDisplays = document.querySelectorAll('.price-display');
+        const durationDisplays = document.querySelectorAll('.duration-display');
+        const monthlyLabel = document.getElementById('monthly-label');
+        const yearlyLabel = document.getElementById('yearly-label');
+
+        billingToggle.addEventListener('change', (e) => {
+            const isYearly = e.target.checked;
+            
+            // Toggle Label Colors
+            if(isYearly) {
+                monthlyLabel.classList.replace('text-white', 'text-gray-500');
+                yearlyLabel.classList.replace('text-gray-500', 'text-white');
+            } else {
+                monthlyLabel.classList.replace('text-gray-500', 'text-white');
+                yearlyLabel.classList.replace('text-white', 'text-gray-500');
+            }
+
+            // Update Prices and Duration text
+            priceDisplays.forEach(display => {
+                // Add fade effect
+                display.style.opacity = 0;
+                setTimeout(() => {
+                    if(isYearly) {
+                        display.innerText = '৳' + display.getAttribute('data-yearly');
+                    } else {
+                        display.innerText = '৳' + display.getAttribute('data-monthly');
+                    }
+                    display.style.opacity = 1;
+                }, 200);
+            });
+
+            durationDisplays.forEach(display => {
+                display.style.opacity = 0;
+                setTimeout(() => {
+                    display.innerText = isYearly ? '/ YEAR' : '/ MONTH';
+                    display.style.opacity = 1;
+                }, 200);
+            });
+        });
+
+        // 2. Accordion Logic for FAQ
+        const accordionBtns = document.querySelectorAll('.accordion-btn');
+        accordionBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const content = this.nextElementSibling;
+                const icon = this.querySelector('i');
+                
+                // Close all others
+                accordionBtns.forEach(otherBtn => {
+                    if (otherBtn !== btn) {
+                        otherBtn.nextElementSibling.classList.remove('open');
+                        otherBtn.querySelector('i').classList.remove('fa-minus');
+                        otherBtn.querySelector('i').classList.add('fa-plus');
+                    }
+                });
+
+                // Toggle open class
+                content.classList.toggle('open');
+                
+                // Toggle icon
+                if (content.classList.contains('open')) {
+                    icon.classList.remove('fa-plus');
+                    icon.classList.add('fa-minus');
+                } else {
+                    icon.classList.remove('fa-minus');
+                    icon.classList.add('fa-plus');
+                }
+            });
+        });
+
+        // 3. Navbar Scroll Effect & Mobile Menu
+        const navbar = document.getElementById('navbar');
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('py-1');
+                navbar.classList.remove('py-2');
+            } else {
+                navbar.classList.add('py-2');
+                navbar.classList.remove('py-1');
+            }
+        });
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+            const icon = mobileBtn.querySelector('i');
+            if(mobileMenu.classList.contains('hidden')){
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            }
+        });
+    </script>
+</body>
+</html>

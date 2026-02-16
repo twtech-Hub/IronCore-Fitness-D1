@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IRONCORE Fitness | Premium Gym in Dhaka</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        iron: {
+                            black: '#09090b',
+                            dark: '#18181b',
+                            gray: '#27272a',
+                            neon: '#ccff00', // Volt / Neon Yellow
+                            white: '#fafafa'
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['"Oswald"', 'sans-serif'],
+                        body: ['"Roboto"', 'sans-serif'],
+                    },
+                    animation: {
+                        'marquee': 'marquee 25s linear infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #09090b; color: #fafafa; font-family: 'Roboto', sans-serif; overflow-x: hidden; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Oswald', sans-serif; text-transform: uppercase; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #09090b; }
+        ::-webkit-scrollbar-thumb { background: #ccff00; }
+
+        /* Neon Glow Utility */
+        .glow-text { text-shadow: 0 0 10px rgba(204, 255, 0, 0.7); }
+        .glow-box { box-shadow: 0 0 20px rgba(204, 255, 0, 0.2); }
+        .glow-box:hover { box-shadow: 0 0 30px rgba(204, 255, 0, 0.5); }
+
+        /* Image Overlay */
+        .img-overlay { position: relative; }
+        .img-overlay::after {
+            content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(9,9,11,1) 0%, rgba(9,9,11,0) 100%);
+        }
+        
+        /* Clip Path for edgy design */
+        .clip-edge { clip-path: polygon(0 0, 100% 0, 95% 100%, 0% 100%); }
+    </style>
+</head>
+<body class="selection:bg-iron-neon selection:text-iron-black relative">
+
+    <div id="preloader" class="fixed inset-0 z-[100] bg-iron-black flex flex-col items-center justify-center transition-opacity duration-500">
+        <i class="fa-solid fa-dumbbell text-6xl text-iron-neon animate-pulse-slow mb-4"></i>
+        <h2 class="text-3xl tracking-widest text-iron-white">IRON<span class="text-iron-neon">CORE</span></h2>
+        <p class="text-sm mt-2 text-gray-400 font-body uppercase tracking-[0.3em]">Warming Up...</p>
+    </div>
+
+    <nav id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300 bg-transparent border-b border-white/5 py-4">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <a href="index.html" class="text-3xl font-heading font-bold tracking-wider flex items-center gap-2">
+                <i class="fa-solid fa-dumbbell text-iron-neon"></i>
+                IRON<span class="text-iron-neon">CORE</span>
+            </a>
+
+            <ul class="hidden lg:flex items-center gap-8 font-heading tracking-wider text-lg">
+                <li><a href="index.html" class="text-iron-neon border-b-2 border-iron-neon pb-1">HOME</a></li>
+                <li><a href="about.html" class="hover:text-iron-neon transition-colors">ABOUT</a></li>
+                <li><a href="classes.html" class="hover:text-iron-neon transition-colors">CLASSES</a></li>
+                <li><a href="trainers.html" class="hover:text-iron-neon transition-colors">TRAINERS</a></li>
+                <li><a href="schedule.html" class="hover:text-iron-neon transition-colors">SCHEDULE</a></li>
+                <li><a href="membership.html" class="hover:text-iron-neon transition-colors">PRICING</a></li>
+                <li><a href="tools.html" class="hover:text-iron-neon transition-colors">TOOLS</a></li>
+            </ul>
+
+            <div class="flex items-center gap-6">
+                <a href="contact.html" class="hidden md:block bg-iron-neon text-iron-black font-heading px-6 py-2 text-lg font-bold hover:bg-white transition-colors clip-edge">
+                    JOIN NOW
+                </a>
+                <button id="mobile-menu-btn" class="lg:hidden text-iron-neon text-3xl">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-iron-dark border-b border-iron-neon/20 flex-col items-center py-6 gap-4 font-heading text-xl shadow-2xl">
+            <a href="index.html" class="text-iron-neon">HOME</a>
+            <a href="about.html" class="hover:text-iron-neon">ABOUT</a>
+            <a href="classes.html" class="hover:text-iron-neon">CLASSES</a>
+            <a href="trainers.html" class="hover:text-iron-neon">TRAINERS</a>
+            <a href="schedule.html" class="hover:text-iron-neon">SCHEDULE</a>
+            <a href="membership.html" class="hover:text-iron-neon">PRICING</a>
+            <a href="tools.html" class="hover:text-iron-neon">TOOLS</a>
+            <a href="contact.html" class="bg-iron-neon text-iron-black px-8 py-3 mt-4">JOIN NOW</a>
+        </div>
+    </nav>
+
+    <header class="relative h-screen flex items-center justify-center img-overlay pt-20">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2070" alt="Gym Background" class="w-full h-full object-cover opacity-40">
+        </div>
+        
+        <div class="relative z-10 text-center px-6 max-w-5xl mx-auto">
+            <h2 class="text-iron-neon font-heading tracking-[0.3em] text-sm md:text-xl mb-4 uppercase"><i class="fa-solid fa-bolt mr-2"></i> Dhaka's Premier Fitness Destination</h2>
+            <h1 class="text-6xl md:text-8xl lg:text-9xl font-heading font-bold uppercase leading-[0.9] mb-8">
+                Build Your <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-iron-neon to-yellow-200 glow-text">Legacy.</span>
+            </h1>
+            <p class="text-gray-300 font-body text-lg md:text-xl mb-10 max-w-2xl mx-auto">
+                State-of-the-art equipment, elite personal trainers, and a community that pushes you to your absolute limits. No excuses.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="membership.html" class="bg-iron-neon text-iron-black font-heading px-10 py-4 text-xl font-bold hover:bg-white transition-all transform hover:scale-105 glow-box clip-edge w-full sm:w-auto">
+                    START FREE TRIAL
+                </a>
+                <a href="classes.html" class="border-2 border-white text-white font-heading px-10 py-4 text-xl font-bold hover:border-iron-neon hover:text-iron-neon transition-all w-full sm:w-auto">
+                    EXPLORE CLASSES
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="bg-iron-neon text-iron-black py-3 overflow-hidden border-y border-yellow-400">
+        <div class="flex whitespace-nowrap animate-marquee font-heading text-2xl font-bold tracking-widest items-center">
+            <span class="mx-4">NO EXCUSES</span> <i class="fa-solid fa-star text-sm mx-4"></i>
+            <span class="mx-4">JOIN THE IRONCORE ARMY</span> <i class="fa-solid fa-star text-sm mx-4"></i>
+            <span class="mx-4">24/7 ACCESS</span> <i class="fa-solid fa-star text-sm mx-4"></i>
+            <span class="mx-4">BANANI'S BEST GYM</span> <i class="fa-solid fa-star text-sm mx-4"></i>
+            <span class="mx-4">TRANSFORM YOUR BODY</span> <i class="fa-solid fa-star text-sm mx-4"></i>
+            <span class="mx-4">NO EXCUSES</span> <i class="fa-solid fa-star text-sm mx-4"></i>
+            <span class="mx-4">JOIN THE IRONCORE ARMY</span> <i class="fa-solid fa-star text-sm mx-4"></i>
+            <span class="mx-4">24/7 ACCESS</span> <i class="fa-solid fa-star text-sm mx-4"></i>
+            <span class="mx-4">BANANI'S BEST GYM</span> <i class="fa-solid fa-star text-sm mx-4"></i>
+        </div>
+    </div>
+
+    <section class="py-24 bg-iron-black relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h3 class="text-iron-neon tracking-widest mb-2">WHY CHOOSE US</h3>
+                <h2 class="text-5xl font-heading font-bold">WORLD-CLASS <span class="text-gray-500">FACILITIES</span></h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-iron-dark p-8 border border-iron-gray hover:border-iron-neon transition-colors group">
+                    <i class="fa-solid fa-dumbbell text-4xl text-iron-neon mb-6 group-hover:scale-110 transition-transform"></i>
+                    <h4 class="text-2xl font-heading mb-3">Smart Equipment</h4>
+                    <p class="text-gray-400 text-sm">Imported biometric machines from Technogym tracking your every rep.</p>
+                </div>
+                <div class="bg-iron-dark p-8 border border-iron-gray hover:border-iron-neon transition-colors group">
+                    <i class="fa-solid fa-clock text-4xl text-iron-neon mb-6 group-hover:scale-110 transition-transform"></i>
+                    <h4 class="text-2xl font-heading mb-3">24/7 Access</h4>
+                    <p class="text-gray-400 text-sm">Train on your schedule. Secure RFID access for all members.</p>
+                </div>
+                <div class="bg-iron-dark p-8 border border-iron-gray hover:border-iron-neon transition-colors group">
+                    <i class="fa-solid fa-hot-tub-person text-4xl text-iron-neon mb-6 group-hover:scale-110 transition-transform"></i>
+                    <h4 class="text-2xl font-heading mb-3">Sauna & Spa</h4>
+                    <p class="text-gray-400 text-sm">Premium recovery zone featuring steam rooms and ice baths.</p>
+                </div>
+                <div class="bg-iron-dark p-8 border border-iron-gray hover:border-iron-neon transition-colors group">
+                    <i class="fa-solid fa-car text-4xl text-iron-neon mb-6 group-hover:scale-110 transition-transform"></i>
+                    <h4 class="text-2xl font-heading mb-3">Free Parking</h4>
+                    <p class="text-gray-400 text-sm">Dedicated secure underground parking space in Banani.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-iron-dark border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+                <div>
+                    <h3 class="text-iron-neon tracking-widest mb-2">OUR PROGRAMS</h3>
+                    <h2 class="text-5xl font-heading font-bold">CRUSH YOUR <span class="text-gray-500">GOALS</span></h2>
+                </div>
+                <a href="classes.html" class="text-white hover:text-iron-neon font-heading text-lg border-b border-iron-neon pb-1 transition-colors">VIEW ALL CLASSES <i class="fa-solid fa-arrow-right ml-2"></i></a>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="group relative overflow-hidden h-[400px] cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?q=80&w=800" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-70 group-hover:opacity-100">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-8 w-full">
+                        <span class="bg-iron-neon text-iron-black text-xs font-bold px-3 py-1 mb-3 inline-block font-heading">HIGH INTENSITY</span>
+                        <h3 class="text-3xl font-heading font-bold text-white mb-2">IRON HIIT</h3>
+                        <p class="text-gray-300 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-500 transform translate-y-4 group-hover:translate-y-0">Burn 800+ calories in 45 minutes.</p>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden h-[400px] cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=800" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-70 group-hover:opacity-100">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-8 w-full">
+                        <span class="bg-iron-neon text-iron-black text-xs font-bold px-3 py-1 mb-3 inline-block font-heading">STRENGTH</span>
+                        <h3 class="text-3xl font-heading font-bold text-white mb-2">POWERLIFTING</h3>
+                        <p class="text-gray-300 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-500 transform translate-y-4 group-hover:translate-y-0">Master the big three lifts with pros.</p>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden h-[400px] cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?q=80&w=800" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-70 group-hover:opacity-100">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-8 w-full">
+                        <span class="bg-iron-neon text-iron-black text-xs font-bold px-3 py-1 mb-3 inline-block font-heading">RECOVERY</span>
+                        <h3 class="text-3xl font-heading font-bold text-white mb-2">COMBAT YOGA</h3>
+                        <p class="text-gray-300 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-500 transform translate-y-4 group-hover:translate-y-0">Mobility and core strength sessions.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-iron-black relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-iron-neon/5 blur-[120px] -z-10"></div>
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+            <div>
+                <h3 class="text-iron-neon tracking-widest mb-2">KNOW YOUR STATS</h3>
+                <h2 class="text-4xl md:text-5xl font-heading font-bold mb-6">QUICK BMI <span class="text-gray-500">CALCULATOR</span></h2>
+                <p class="text-gray-400 mb-8 font-body">
+                    Body Mass Index (BMI) is a measure of body fat based on height and weight. Calculate yours instantly to see where you stand, and let our trainers design a custom plan for you.
+                </p>
+                
+                <div class="bg-iron-dark p-8 border border-iron-gray glow-box">
+                    <form id="bmi-form" class="space-y-6">
+                        <div class="grid grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2 uppercase">Height (cm)</label>
+                                <input type="number" id="bmi-height" required class="w-full bg-iron-black border border-iron-gray p-3 text-white focus:border-iron-neon outline-none transition-colors" placeholder="e.g. 175">
+                            </div>
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2 uppercase">Weight (kg)</label>
+                                <input type="number" id="bmi-weight" required class="w-full bg-iron-black border border-iron-gray p-3 text-white focus:border-iron-neon outline-none transition-colors" placeholder="e.g. 70">
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full bg-iron-neon text-iron-black font-heading font-bold py-4 text-lg hover:bg-white transition-colors">
+                            CALCULATE NOW
+                        </button>
+                    </form>
+                    
+                    <div id="bmi-result-box" class="hidden mt-6 p-4 border border-iron-neon bg-iron-neon/10 text-center animate-pulse">
+                        <h4 class="text-iron-neon font-heading text-xl">YOUR BMI: <span id="bmi-score" class="text-3xl font-bold text-white"></span></h4>
+                        <p id="bmi-status" class="text-white mt-2 font-bold tracking-wider"></p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hidden lg:block relative">
+                <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=800" alt="Gym Equipment" class="w-full h-auto object-cover border-l-4 border-b-4 border-iron-neon pb-4 pl-4">
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-iron-dark border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h3 class="text-iron-neon tracking-widest mb-2">MEET THE SQUAD</h3>
+            <h2 class="text-5xl font-heading font-bold mb-16">ELITE <span class="text-gray-500">COACHES</span></h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="group relative">
+                    <div class="overflow-hidden mb-4 border-b-4 border-transparent group-hover:border-iron-neon transition-all">
+                        <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?q=80&w=600" class="w-full h-80 object-cover grayscale group-hover:grayscale-0 transition-all duration-500 transform group-hover:scale-105">
+                    </div>
+                    <h3 class="text-2xl font-heading font-bold text-white">RASEL AHMED</h3>
+                    <p class="text-iron-neon text-sm font-bold tracking-widest mb-3">HEAD OF STRENGTH</p>
+                    <a href="trainers.html" class="text-gray-400 text-sm hover:text-white transition"><i class="fa-brands fa-instagram mr-2"></i>@rasel_lifts</a>
+                </div>
+                <div class="group relative mt-0 md:mt-8">
+                    <div class="overflow-hidden mb-4 border-b-4 border-transparent group-hover:border-iron-neon transition-all">
+                        <img src="https://images.unsplash.com/photo-1611506109963-0d39e2dc11dc?q=80&w=600" class="w-full h-80 object-cover grayscale group-hover:grayscale-0 transition-all duration-500 transform group-hover:scale-105">
+                    </div>
+                    <h3 class="text-2xl font-heading font-bold text-white">SADIA ISLAM</h3>
+                    <p class="text-iron-neon text-sm font-bold tracking-widest mb-3">HIIT & CARDIO</p>
+                    <a href="trainers.html" class="text-gray-400 text-sm hover:text-white transition"><i class="fa-brands fa-instagram mr-2"></i>@sadia_fitbd</a>
+                </div>
+                <div class="group relative mt-0 md:mt-16">
+                    <div class="overflow-hidden mb-4 border-b-4 border-transparent group-hover:border-iron-neon transition-all">
+                        <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?q=80&w=600" class="w-full h-80 object-cover grayscale group-hover:grayscale-0 transition-all duration-500 transform group-hover:scale-105">
+                    </div>
+                    <h3 class="text-2xl font-heading font-bold text-white">KABIR HASAN</h3>
+                    <p class="text-iron-neon text-sm font-bold tracking-widest mb-3">CROSSFIT EXPERT</p>
+                    <a href="trainers.html" class="text-gray-400 text-sm hover:text-white transition"><i class="fa-brands fa-instagram mr-2"></i>@kabir_wod</a>
+                </div>
+            </div>
+            
+            <div class="mt-16">
+                <a href="trainers.html" class="border border-white px-8 py-3 font-heading hover:bg-white hover:text-black transition">SEE ALL TRAINERS</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-iron-black">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row gap-12 items-center">
+                <div class="md:w-1/3">
+                    <h3 class="text-iron-neon tracking-widest mb-2">RESULTS SPEAK</h3>
+                    <h2 class="text-5xl font-heading font-bold mb-6">REAL <span class="text-gray-500">CHANGES</span></h2>
+                    <p class="text-gray-400 mb-8 font-body">See what happens when dedication meets the right coaching. Join the IRONCORE army and write your own success story.</p>
+                    <div class="flex gap-4">
+                        <button class="w-12 h-12 border border-iron-gray flex items-center justify-center hover:bg-iron-neon hover:text-black transition"><i class="fa-solid fa-arrow-left"></i></button>
+                        <button class="w-12 h-12 bg-iron-neon text-black flex items-center justify-center hover:bg-white transition"><i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+                <div class="md:w-2/3 flex gap-6 overflow-x-auto pb-4 snap-x">
+                    <div class="min-w-[300px] bg-iron-dark p-4 snap-center">
+                        <div class="flex gap-2 mb-4">
+                            <img src="https://images.unsplash.com/photo-1594882645126-14020914d58d?q=80&w=300" class="w-1/2 h-40 object-cover grayscale opacity-50">
+                            <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=300" class="w-1/2 h-40 object-cover">
+                        </div>
+                        <h4 class="font-heading text-xl text-white">Tanvir R.</h4>
+                        <p class="text-iron-neon text-sm">Lost 15kg in 6 Months</p>
+                    </div>
+                    <div class="min-w-[300px] bg-iron-dark p-4 snap-center">
+                        <div class="flex gap-2 mb-4">
+                            <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=300" class="w-1/2 h-40 object-cover grayscale opacity-50">
+                            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=300" class="w-1/2 h-40 object-cover">
+                        </div>
+                        <h4 class="font-heading text-xl text-white">Ayesha M.</h4>
+                        <p class="text-iron-neon text-sm">Gained 5kg Muscle Mass</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-iron-dark border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <i class="fa-solid fa-quote-right text-6xl text-iron-gray mb-6"></i>
+            <h2 class="text-4xl font-heading font-bold mb-12">WHAT DHAKA IS SAYING</h2>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-iron-black p-8 border border-iron-gray relative">
+                    <div class="flex text-iron-neon mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 italic mb-6">"Easily the best gym setup in Banani area. The trainers actually pay attention to your form rather than just playing on their phones."</p>
+                    <h4 class="font-heading font-bold text-white uppercase">- Fahim Rahman</h4>
+                </div>
+                
+                <div class="bg-iron-black p-8 border border-iron-neon relative glow-box transform md:-translate-y-4">
+                    <div class="flex text-iron-neon mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 italic mb-6">"The HIIT classes are brutal but effective. I've been a member for 3 months and the hygiene and AC are always top-notch."</p>
+                    <h4 class="font-heading font-bold text-white uppercase">- Nusrat Jahan</h4>
+                </div>
+
+                <div class="bg-iron-black p-8 border border-iron-gray relative">
+                    <div class="flex text-iron-neon mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 italic mb-6">"Great environment. Equipment is imported and brand new. Sometimes crowded in the evening, but that's expected."</p>
+                    <h4 class="font-heading font-bold text-white uppercase">- Shafiqul Islam</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-iron-black">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h3 class="text-iron-neon tracking-widest mb-2">NO HIDDEN FEES</h3>
+            <h2 class="text-5xl font-heading font-bold mb-16">MEMBERSHIP <span class="text-gray-500">PLANS</span></h2>
+            
+            <div class="grid md:grid-cols-3 gap-8 items-center max-w-5xl mx-auto">
+                <div class="bg-iron-dark p-8 border border-iron-gray">
+                    <h4 class="text-2xl font-heading mb-2">BASIC</h4>
+                    <p class="text-gray-400 mb-6">Monthly Access</p>
+                    <div class="text-4xl font-heading font-bold text-white mb-6">৳5,000<span class="text-lg text-gray-500">/mo</span></div>
+                    <a href="membership.html" class="block w-full border border-white py-3 font-heading hover:bg-white hover:text-black transition">VIEW DETAILS</a>
+                </div>
+                <div class="bg-iron-dark p-10 border-2 border-iron-neon glow-box transform scale-105 z-10 relative">
+                    <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-iron-neon text-iron-black font-bold px-4 py-1 text-sm font-heading tracking-widest">MOST POPULAR</div>
+                    <h4 class="text-2xl font-heading mb-2 text-white">IRON PRO</h4>
+                    <p class="text-gray-400 mb-6">6 Months + Classes</p>
+                    <div class="text-5xl font-heading font-bold text-iron-neon mb-6">৳25,000<span class="text-lg text-gray-500">/6mo</span></div>
+                    <a href="membership.html" class="block w-full bg-iron-neon text-iron-black py-4 font-heading font-bold hover:bg-white transition">SUBSCRIBE NOW</a>
+                </div>
+                <div class="bg-iron-dark p-8 border border-iron-gray">
+                    <h4 class="text-2xl font-heading mb-2">ELITE VIP</h4>
+                    <p class="text-gray-400 mb-6">Yearly + PT + Spa</p>
+                    <div class="text-4xl font-heading font-bold text-white mb-6">৳45,000<span class="text-lg text-gray-500">/yr</span></div>
+                    <a href="membership.html" class="block w-full border border-white py-3 font-heading hover:bg-white hover:text-black transition">VIEW DETAILS</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-iron-neon text-iron-black relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between relative z-10">
+            <div class="md:w-1/2 mb-8 md:mb-0">
+                <h2 class="text-4xl md:text-5xl font-heading font-bold mb-4 uppercase">Track Your Gains <br>On The Go</h2>
+                <p class="font-body text-lg mb-8 opacity-90 font-bold">Download the IRONCORE app to book classes, track macros, and scan your gym entry code.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="bg-iron-black text-white px-6 py-3 font-heading flex items-center gap-3 hover:bg-gray-800 transition"><i class="fa-brands fa-apple text-2xl"></i> App Store</a>
+                    <a href="#" class="bg-iron-black text-white px-6 py-3 font-heading flex items-center gap-3 hover:bg-gray-800 transition"><i class="fa-brands fa-google-play text-2xl"></i> Google Play</a>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-end">
+                <i class="fa-solid fa-mobile-screen text-9xl opacity-20"></i>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-iron-black border-t border-white/10 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+            <div>
+                <a href="index.html" class="text-3xl font-heading font-bold tracking-wider flex items-center gap-2 mb-6">
+                    <i class="fa-solid fa-dumbbell text-iron-neon"></i>
+                    IRON<span class="text-iron-neon">CORE</span>
+                </a>
+                <p class="text-gray-400 font-body text-sm mb-6">
+                    Dhaka's premium hardcore fitness facility. We build bodies, discipline, and strong minds. 
+                </p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 bg-iron-dark flex items-center justify-center text-iron-neon hover:bg-iron-neon hover:text-black transition"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 bg-iron-dark flex items-center justify-center text-iron-neon hover:bg-iron-neon hover:text-black transition"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-10 h-10 bg-iron-dark flex items-center justify-center text-iron-neon hover:bg-iron-neon hover:text-black transition"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="text-white font-heading text-xl mb-6 uppercase">Quick Links</h4>
+                <ul class="space-y-3 text-gray-400 font-body text-sm">
+                    <li><a href="about.html" class="hover:text-iron-neon transition">About Us</a></li>
+                    <li><a href="classes.html" class="hover:text-iron-neon transition">Class Schedule</a></li>
+                    <li><a href="trainers.html" class="hover:text-iron-neon transition">Our Trainers</a></li>
+                    <li><a href="membership.html" class="hover:text-iron-neon transition">Pricing & Plans</a></li>
+                    <li><a href="tools.html" class="hover:text-iron-neon transition">BMI Calculator</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-white font-heading text-xl mb-6 uppercase">Find Us</h4>
+                <ul class="space-y-4 text-gray-400 font-body text-sm">
+                    <li class="flex gap-3">
+                        <i class="fa-solid fa-location-dot text-iron-neon mt-1"></i>
+                        <span>House 42, Road 11, Block F<br>Banani, Dhaka 1213</span>
+                    </li>
+                    <li class="flex gap-3 items-center">
+                        <i class="fa-solid fa-phone text-iron-neon"></i>
+                        <span>+880 1711 223344</span>
+                    </li>
+                    <li class="flex gap-3 items-center">
+                        <i class="fa-solid fa-envelope text-iron-neon"></i>
+                        <span>join@ironcore.com.bd</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-white font-heading text-xl mb-6 uppercase">Newsletter</h4>
+                <p class="text-gray-400 font-body text-sm mb-4">Subscribe for workout tips and special offers.</p>
+                <form class="flex" onsubmit="event.preventDefault(); alert('Subscribed successfully!');">
+                    <input type="email" required placeholder="Email Address" class="bg-iron-dark border border-iron-gray p-3 text-white outline-none w-full focus:border-iron-neon text-sm">
+                    <button type="submit" class="bg-iron-neon text-iron-black px-4 font-heading font-bold hover:bg-white transition"><i class="fa-solid fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="border-t border-white/10 pt-8 text-center text-gray-500 font-body text-xs">
+            <p>&copy; 2026 IRONCORE Fitness Bangladesh. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Preloader Logic
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const preloader = document.getElementById('preloader');
+                preloader.style.opacity = '0';
+                setTimeout(() => {
+                    preloader.style.display = 'none';
+                }, 500);
+            }, 800); // Short delay for effect
+        });
+
+        // 2. Navbar Scroll Effect & Mobile Menu
+        const navbar = document.getElementById('navbar');
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-iron-black', 'shadow-lg');
+                navbar.classList.remove('bg-transparent', 'py-4');
+                navbar.classList.add('py-2');
+            } else {
+                navbar.classList.remove('bg-iron-black', 'shadow-lg');
+                navbar.classList.add('bg-transparent', 'py-4');
+                navbar.classList.remove('py-2');
+            }
+        });
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+            const icon = mobileBtn.querySelector('i');
+            if(mobileMenu.classList.contains('hidden')){
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            }
+        });
+
+        // 3. BMI Calculator Logic
+        document.getElementById('bmi-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const heightCm = parseFloat(document.getElementById('bmi-height').value);
+            const weightKg = parseFloat(document.getElementById('bmi-weight').value);
+            
+            if (heightCm > 0 && weightKg > 0) {
+                const heightM = heightCm / 100;
+                const bmi = (weightKg / (heightM * heightM)).toFixed(1);
+                
+                document.getElementById('bmi-score').innerText = bmi;
+                
+                let status = "";
+                let colorClass = "";
+                
+                if (bmi < 18.5) {
+                    status = "UNDERWEIGHT - TIME TO BULK";
+                    colorClass = "text-yellow-400";
+                } else if (bmi >= 18.5 && bmi < 24.9) {
+                    status = "NORMAL WEIGHT - KEEP IT UP";
+                    colorClass = "text-green-400";
+                } else if (bmi >= 25 && bmi < 29.9) {
+                    status = "OVERWEIGHT - LET'S CUT FAT";
+                    colorClass = "text-orange-400";
+                } else {
+                    status = "OBESE - JOIN IRONCORE NOW";
+                    colorClass = "text-red-500";
+                }
+                
+                const statusEl = document.getElementById('bmi-status');
+                statusEl.innerText = status;
+                statusEl.className = `mt-2 font-bold tracking-wider ${colorClass}`;
+                
+                document.getElementById('bmi-result-box').classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

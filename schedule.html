@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schedule | IRONCORE Fitness</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        iron: {
+                            black: '#09090b',
+                            dark: '#18181b',
+                            gray: '#27272a',
+                            neon: '#ccff00', // Volt / Neon Yellow
+                            white: '#fafafa'
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['"Oswald"', 'sans-serif'],
+                        body: ['"Roboto"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #09090b; color: #fafafa; font-family: 'Roboto', sans-serif; overflow-x: hidden; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Oswald', sans-serif; text-transform: uppercase; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #09090b; }
+        ::-webkit-scrollbar-thumb { background: #ccff00; }
+
+        /* Neon Glow Utility */
+        .glow-text { text-shadow: 0 0 10px rgba(204, 255, 0, 0.7); }
+        .glow-box { box-shadow: 0 0 20px rgba(204, 255, 0, 0.2); }
+        .glow-box:hover { box-shadow: 0 0 30px rgba(204, 255, 0, 0.5); }
+
+        /* Image Overlay */
+        .img-overlay { position: relative; }
+        .img-overlay::after {
+            content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(9,9,11,1) 0%, rgba(9,9,11,0.2) 100%);
+        }
+        
+        /* Clip Path */
+        .clip-edge { clip-path: polygon(0 0, 100% 0, 95% 100%, 0% 100%); }
+
+        /* Filter States */
+        .day-btn.active { background-color: #ccff00; color: #09090b; font-weight: bold; border-color: #ccff00; }
+        .cat-btn.active { border-bottom: 2px solid #ccff00; color: #ccff00; }
+        
+        /* Fade Animation for JS rendering */
+        .fade-enter { opacity: 0; transform: translateY(10px); animation: fadeIn 0.4s forwards; }
+        @keyframes fadeIn { to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="selection:bg-iron-neon selection:text-iron-black relative">
+
+    <nav id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300 bg-iron-black shadow-lg border-b border-white/5 py-2">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <a href="index.html" class="text-3xl font-heading font-bold tracking-wider flex items-center gap-2">
+                <i class="fa-solid fa-dumbbell text-iron-neon"></i>
+                IRON<span class="text-iron-neon">CORE</span>
+            </a>
+
+            <ul class="hidden lg:flex items-center gap-8 font-heading tracking-wider text-lg">
+                <li><a href="index.html" class="hover:text-iron-neon transition-colors">HOME</a></li>
+                <li><a href="about.html" class="hover:text-iron-neon transition-colors">ABOUT</a></li>
+                <li><a href="classes.html" class="hover:text-iron-neon transition-colors">CLASSES</a></li>
+                <li><a href="trainers.html" class="hover:text-iron-neon transition-colors">TRAINERS</a></li>
+                <li><a href="schedule.html" class="text-iron-neon border-b-2 border-iron-neon pb-1">SCHEDULE</a></li>
+                <li><a href="membership.html" class="hover:text-iron-neon transition-colors">PRICING</a></li>
+                <li><a href="tools.html" class="hover:text-iron-neon transition-colors">TOOLS</a></li>
+            </ul>
+
+            <div class="flex items-center gap-6">
+                <a href="contact.html" class="hidden md:block bg-iron-neon text-iron-black font-heading px-6 py-2 text-lg font-bold hover:bg-white transition-colors clip-edge">
+                    JOIN NOW
+                </a>
+                <button id="mobile-menu-btn" class="lg:hidden text-iron-neon text-3xl">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-iron-dark border-b border-iron-neon/20 flex-col items-center py-6 gap-4 font-heading text-xl shadow-2xl">
+            <a href="index.html" class="hover:text-iron-neon">HOME</a>
+            <a href="about.html" class="hover:text-iron-neon">ABOUT</a>
+            <a href="classes.html" class="hover:text-iron-neon">CLASSES</a>
+            <a href="trainers.html" class="hover:text-iron-neon">TRAINERS</a>
+            <a href="schedule.html" class="text-iron-neon">SCHEDULE</a>
+            <a href="membership.html" class="hover:text-iron-neon">PRICING</a>
+            <a href="tools.html" class="hover:text-iron-neon">TOOLS</a>
+            <a href="contact.html" class="bg-iron-neon text-iron-black px-8 py-3 mt-4">JOIN NOW</a>
+        </div>
+    </nav>
+
+    <header class="relative pt-32 pb-24 px-6 bg-iron-black text-center border-b border-white/5 img-overlay">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=2070" class="w-full h-full object-cover opacity-20 grayscale">
+        </div>
+        <div class="max-w-4xl mx-auto relative z-10 pt-10">
+            <span class="text-iron-neon font-heading tracking-[0.3em] text-sm md:text-xl mb-4 block"><i class="fa-regular fa-calendar-days mr-2"></i> THE MASTER PLAN</span>
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-heading font-bold uppercase mb-6">
+                PLAN YOUR <span class="text-transparent bg-clip-text bg-gradient-to-r from-iron-neon to-white">DOMINATION.</span>
+            </h1>
+            <p class="text-gray-400 font-body text-lg md:text-xl max-w-2xl mx-auto">
+                Consistency is the only metric that matters. Check our weekly timetable and lock in your sessions. Excuses not accepted.
+            </p>
+        </div>
+    </header>
+
+    <section class="py-8 bg-iron-dark sticky top-[72px] z-40 border-b border-white/10 shadow-lg">
+        <div class="max-w-7xl mx-auto px-6 overflow-x-auto pb-2">
+            <div class="flex md:justify-center gap-3 min-w-[600px]">
+                <button onclick="setDay('Saturday')" class="day-btn border border-iron-gray text-white w-24 py-3 font-heading tracking-wider hover:border-iron-neon transition-colors text-center cursor-pointer rounded-sm" id="btn-Saturday">SAT</button>
+                <button onclick="setDay('Sunday')" class="day-btn border border-iron-gray text-white w-24 py-3 font-heading tracking-wider hover:border-iron-neon transition-colors text-center cursor-pointer rounded-sm" id="btn-Sunday">SUN</button>
+                <button onclick="setDay('Monday')" class="day-btn border border-iron-gray text-white w-24 py-3 font-heading tracking-wider hover:border-iron-neon transition-colors text-center cursor-pointer rounded-sm" id="btn-Monday">MON</button>
+                <button onclick="setDay('Tuesday')" class="day-btn border border-iron-gray text-white w-24 py-3 font-heading tracking-wider hover:border-iron-neon transition-colors text-center cursor-pointer rounded-sm" id="btn-Tuesday">TUE</button>
+                <button onclick="setDay('Wednesday')" class="day-btn border border-iron-gray text-white w-24 py-3 font-heading tracking-wider hover:border-iron-neon transition-colors text-center cursor-pointer rounded-sm" id="btn-Wednesday">WED</button>
+                <button onclick="setDay('Thursday')" class="day-btn border border-iron-gray text-white w-24 py-3 font-heading tracking-wider hover:border-iron-neon transition-colors text-center cursor-pointer rounded-sm" id="btn-Thursday">THU</button>
+                <button onclick="setDay('Friday')" class="day-btn border border-iron-gray text-white w-24 py-3 font-heading tracking-wider hover:border-iron-neon transition-colors text-center cursor-pointer rounded-sm" id="btn-Friday">FRI</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="pt-12 pb-6 bg-iron-black">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <h2 class="text-3xl font-heading font-bold text-white uppercase" id="display-day">SATURDAY SCHEDULE</h2>
+            <div class="flex gap-6 font-heading tracking-widest text-sm text-gray-500">
+                <button onclick="setCategory('all')" class="cat-btn active hover:text-white pb-1 transition" id="cat-all">ALL CLASSES</button>
+                <button onclick="setCategory('strength')" class="cat-btn hover:text-white pb-1 transition" id="cat-strength">STRENGTH</button>
+                <button onclick="setCategory('cardio')" class="cat-btn hover:text-white pb-1 transition" id="cat-cardio">CARDIO & HIIT</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="pb-24 bg-iron-black min-h-[400px]">
+        <div class="max-w-7xl mx-auto px-6 space-y-4" id="schedule-container">
+            </div>
+    </section>
+
+    <section class="py-12 bg-iron-neon text-iron-black border-y border-white/10">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-4">
+                <i class="fa-solid fa-moon text-4xl"></i>
+                <div>
+                    <h3 class="font-heading font-bold text-2xl uppercase">Ramadan Hours approaching</h3>
+                    <p class="font-body font-bold opacity-80">During the holy month, the gym will be open from 2:00 PM to 4:00 AM. Pre-dawn (Sehri) sessions will be available.</p>
+                </div>
+            </div>
+            <a href="contact.html" class="bg-iron-black text-iron-neon px-6 py-2 font-heading font-bold hover:bg-white hover:text-black transition clip-edge shrink-0">VIEW HOLIDAY POLICY</a>
+        </div>
+    </section>
+
+    <section class="py-24 bg-iron-dark">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h3 class="text-iron-neon tracking-widest mb-2">THE IRON CODE</h3>
+                <h2 class="text-4xl md:text-5xl font-heading font-bold">GYM <span class="text-gray-500">ETIQUETTE</span></h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-iron-black p-8 border border-iron-gray text-center hover:border-iron-neon transition">
+                    <i class="fa-solid fa-clock text-4xl text-iron-neon mb-4"></i>
+                    <h4 class="font-heading text-xl text-white mb-2">PUNCTUALITY</h4>
+                    <p class="text-gray-400 font-body text-sm">Classes start exactly on time. Doors lock 5 minutes after start to prevent disruption. No late entries.</p>
+                </div>
+                <div class="bg-iron-black p-8 border border-iron-gray text-center hover:border-iron-neon transition">
+                    <i class="fa-solid fa-spray-can-sparkles text-4xl text-iron-neon mb-4"></i>
+                    <h4 class="font-heading text-xl text-white mb-2">WIPE DOWN</h4>
+                    <p class="text-gray-400 font-body text-sm">Respect the next person. Wipe down benches and machines after use. Towels are mandatory on the floor.</p>
+                </div>
+                <div class="bg-iron-black p-8 border border-iron-gray text-center hover:border-iron-neon transition">
+                    <i class="fa-solid fa-dumbbell text-4xl text-iron-neon mb-4"></i>
+                    <h4 class="font-heading text-xl text-white mb-2">RERACK WEIGHTS</h4>
+                    <p class="text-gray-400 font-body text-sm">If you can lift it, you can put it back. Leaving weights on the floor is grounds for membership suspension.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-iron-black border-t border-white/5 relative overflow-hidden">
+        <div class="absolute right-0 bottom-0 w-1/3 h-full bg-iron-neon/5 blur-[100px] z-0"></div>
+        <div class="max-w-6xl mx-auto px-6 relative z-10">
+            <h2 class="text-4xl font-heading font-bold mb-12 text-white border-l-4 border-iron-neon pl-4">SPECIAL EVENTS & BOOTCAMPS</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="flex flex-col md:flex-row gap-6 bg-iron-dark border border-iron-gray p-4 group hover:border-iron-neon transition">
+                    <div class="md:w-1/3">
+                        <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=400" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500">
+                    </div>
+                    <div class="md:w-2/3 flex flex-col justify-center">
+                        <span class="text-iron-neon text-xs font-heading font-bold tracking-widest mb-1">MARCH 15 - APRIL 15</span>
+                        <h3 class="text-2xl font-heading text-white mb-2 uppercase">Summer Shred Bootcamp</h3>
+                        <p class="text-gray-400 text-sm font-body mb-4">A 4-week intensive fat loss program leading up to summer. Includes dedicated nutrition coaching.</p>
+                        <a href="contact.html" class="text-iron-neon font-heading text-sm hover:text-white transition">REGISTER NOW <i class="fa-solid fa-arrow-right ml-1"></i></a>
+                    </div>
+                </div>
+                <div class="flex flex-col md:flex-row gap-6 bg-iron-dark border border-iron-gray p-4 group hover:border-iron-neon transition">
+                    <div class="md:w-1/3">
+                        <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=400" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500">
+                    </div>
+                    <div class="md:w-2/3 flex flex-col justify-center">
+                        <span class="text-iron-neon text-xs font-heading font-bold tracking-widest mb-1">EVERY LAST FRIDAY</span>
+                        <h3 class="text-2xl font-heading text-white mb-2 uppercase">Powerlifting Mock Meet</h3>
+                        <p class="text-gray-400 text-sm font-body mb-4">Test your 1-Rep Max in Squat, Bench, and Deadlift under competition rules. Open to all members.</p>
+                        <a href="contact.html" class="text-iron-neon font-heading text-sm hover:text-white transition">REGISTER NOW <i class="fa-solid fa-arrow-right ml-1"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-iron-dark border-y border-white/5">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-3xl font-heading font-bold text-white mb-4">SCHEDULE DOESN'T FIT?</h2>
+            <p class="text-gray-400 font-body mb-8">
+                Our group classes run on fixed timings. If you need ultimate flexibility, hire a Personal Trainer to train exactly when you want.
+            </p>
+            <a href="trainers.html" class="border border-white text-white px-8 py-3 font-heading hover:bg-white hover:text-black transition clip-edge">EXPLORE PT OPTIONS</a>
+        </div>
+    </section>
+
+    <section class="py-24 bg-[url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2070')] bg-cover bg-fixed bg-center relative">
+        <div class="absolute inset-0 bg-iron-black/90"></div>
+        <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+            <i class="fa-solid fa-mobile-screen text-5xl text-iron-neon mb-6"></i>
+            <h2 class="text-4xl md:text-5xl font-heading font-bold text-white mb-6">BOOK SEATS FROM <span class="text-iron-neon">YOUR PHONE</span></h2>
+            <p class="text-gray-300 text-lg mb-8 font-body">
+                Our classes get fully booked fast. Download the IRONCORE app to reserve your spot up to 48 hours in advance.
+            </p>
+            <div class="flex justify-center gap-4">
+                <a href="#" class="bg-iron-neon text-iron-black px-6 py-3 font-heading font-bold hover:bg-white transition"><i class="fa-brands fa-apple text-xl mr-2"></i> APP STORE</a>
+                <a href="#" class="border border-white text-white px-6 py-3 font-heading font-bold hover:bg-iron-gray transition"><i class="fa-brands fa-google-play text-xl mr-2"></i> PLAY STORE</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-iron-black text-center">
+        <div class="max-w-2xl mx-auto px-6">
+            <h2 class="text-3xl font-heading font-bold text-white mb-4">TIME TO EXECUTE</h2>
+            <p class="text-gray-400 mb-8 font-body">You have the plan. Now you need the access. Secure your membership today.</p>
+            <a href="membership.html" class="bg-white text-black font-heading px-10 py-3 text-lg font-bold hover:bg-iron-neon transition-colors clip-edge">
+                VIEW MEMBERSHIPS
+            </a>
+        </div>
+    </section>
+
+    <footer class="bg-iron-black border-t border-white/10 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+            <div>
+                <a href="index.html" class="text-3xl font-heading font-bold tracking-wider flex items-center gap-2 mb-6">
+                    <i class="fa-solid fa-dumbbell text-iron-neon"></i>
+                    IRON<span class="text-iron-neon">CORE</span>
+                </a>
+                <p class="text-gray-400 font-body text-sm mb-6">
+                    Dhaka's premium hardcore fitness facility. We build bodies, discipline, and strong minds. 
+                </p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 bg-iron-dark flex items-center justify-center text-iron-neon hover:bg-iron-neon hover:text-black transition"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 bg-iron-dark flex items-center justify-center text-iron-neon hover:bg-iron-neon hover:text-black transition"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-10 h-10 bg-iron-dark flex items-center justify-center text-iron-neon hover:bg-iron-neon hover:text-black transition"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="text-white font-heading text-xl mb-6 uppercase">Quick Links</h4>
+                <ul class="space-y-3 text-gray-400 font-body text-sm">
+                    <li><a href="about.html" class="hover:text-iron-neon transition">About Us</a></li>
+                    <li><a href="classes.html" class="hover:text-iron-neon transition">Class Schedule</a></li>
+                    <li><a href="trainers.html" class="hover:text-iron-neon transition">Our Trainers</a></li>
+                    <li><a href="membership.html" class="hover:text-iron-neon transition">Pricing & Plans</a></li>
+                    <li><a href="tools.html" class="hover:text-iron-neon transition">BMI Calculator</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-white font-heading text-xl mb-6 uppercase">Find Us</h4>
+                <ul class="space-y-4 text-gray-400 font-body text-sm">
+                    <li class="flex gap-3">
+                        <i class="fa-solid fa-location-dot text-iron-neon mt-1"></i>
+                        <span>House 42, Road 11, Block F<br>Banani, Dhaka 1213</span>
+                    </li>
+                    <li class="flex gap-3 items-center">
+                        <i class="fa-solid fa-phone text-iron-neon"></i>
+                        <span>+880 1711 223344</span>
+                    </li>
+                    <li class="flex gap-3 items-center">
+                        <i class="fa-solid fa-envelope text-iron-neon"></i>
+                        <span>join@ironcore.com.bd</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-white font-heading text-xl mb-6 uppercase">Newsletter</h4>
+                <p class="text-gray-400 font-body text-sm mb-4">Subscribe for workout tips and special offers.</p>
+                <form class="flex" onsubmit="event.preventDefault(); alert('Subscribed successfully!');">
+                    <input type="email" required placeholder="Email Address" class="bg-iron-dark border border-iron-gray p-3 text-white outline-none w-full focus:border-iron-neon text-sm">
+                    <button type="submit" class="bg-iron-neon text-iron-black px-4 font-heading font-bold hover:bg-white transition"><i class="fa-solid fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="border-t border-white/10 pt-8 text-center text-gray-500 font-body text-xs">
+            <p>&copy; 2026 IRONCORE Fitness Bangladesh. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Data Structure for the Schedule
+        const scheduleData = [
+            // SATURDAY
+            { day: "Saturday", time: "07:00 AM", title: "IRON HIIT", trainer: "Sadia Islam", category: "cardio", duration: "45m" },
+            { day: "Saturday", time: "10:00 AM", title: "HYPERTROPHY", trainer: "Kabir Hasan", category: "strength", duration: "60m" },
+            { day: "Saturday", time: "06:00 PM", title: "POWERLIFTING 101", trainer: "Rasel Ahmed", category: "strength", duration: "60m" },
+            { day: "Saturday", time: "07:30 PM", title: "COMBAT YOGA", trainer: "Nadia Rahman", category: "recovery", duration: "50m" },
+            // SUNDAY
+            { day: "Sunday", time: "07:00 AM", title: "SPIN CORE", trainer: "Tahmid Khan", category: "cardio", duration: "45m" },
+            { day: "Sunday", time: "05:00 PM", title: "FUNCTIONAL STRENGTH", trainer: "Arafat Hossain", category: "strength", duration: "60m" },
+            { day: "Sunday", time: "07:00 PM", title: "IRON HIIT", trainer: "Sadia Islam", category: "cardio", duration: "45m" },
+            // MONDAY
+            { day: "Monday", time: "06:30 AM", title: "MOBILITY W.O.D", trainer: "Nadia Rahman", category: "recovery", duration: "40m" },
+            { day: "Monday", time: "05:30 PM", title: "POWERLIFTING 101", trainer: "Rasel Ahmed", category: "strength", duration: "60m" },
+            { day: "Monday", time: "08:00 PM", title: "SPIN CORE", trainer: "Tahmid Khan", category: "cardio", duration: "45m" },
+            // TUESDAY
+            { day: "Tuesday", time: "07:00 AM", title: "IRON HIIT", trainer: "Sadia Islam", category: "cardio", duration: "45m" },
+            { day: "Tuesday", time: "06:00 PM", title: "HYPERTROPHY", trainer: "Kabir Hasan", category: "strength", duration: "60m" },
+            { day: "Tuesday", time: "07:30 PM", title: "COMBAT YOGA", trainer: "Nadia Rahman", category: "recovery", duration: "50m" },
+            // WEDNESDAY
+            { day: "Wednesday", time: "07:00 AM", title: "FUNCTIONAL STRENGTH", trainer: "Arafat Hossain", category: "strength", duration: "60m" },
+            { day: "Wednesday", time: "05:00 PM", title: "SPIN CORE", trainer: "Tahmid Khan", category: "cardio", duration: "45m" },
+            { day: "Wednesday", time: "08:00 PM", title: "IRON HIIT", trainer: "Sadia Islam", category: "cardio", duration: "45m" },
+            // THURSDAY
+            { day: "Thursday", time: "06:30 AM", title: "MOBILITY W.O.D", trainer: "Nadia Rahman", category: "recovery", duration: "40m" },
+            { day: "Thursday", time: "06:00 PM", title: "POWERLIFTING 101", trainer: "Rasel Ahmed", category: "strength", duration: "60m" },
+            { day: "Thursday", time: "07:30 PM", title: "HYPERTROPHY", trainer: "Kabir Hasan", category: "strength", duration: "60m" },
+            // FRIDAY
+            { day: "Friday", time: "08:00 AM", title: "IRON HIIT - WEEKEND WARIOR", trainer: "Sadia Islam", category: "cardio", duration: "60m" },
+            { day: "Friday", time: "10:00 AM", title: "COMBAT YOGA", trainer: "Nadia Rahman", category: "recovery", duration: "60m" },
+            { day: "Friday", time: "04:00 PM", title: "FRIDAY JUMU'AH PAUSE", trainer: "Gym Closed", category: "all", duration: "2hr" },
+            { day: "Friday", time: "06:30 PM", title: "OPEN MAT / FREE LIFT", trainer: "Floor Coach", category: "strength", duration: "Open" }
+        ];
+
+        let currentDay = "Saturday";
+        let currentCategory = "all";
+
+        // Initialize Page
+        document.addEventListener('DOMContentLoaded', () => {
+            // Get current day of week to set as default
+            const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+            const today = new Date().getDay();
+            currentDay = days[today];
+            
+            // Set active button for today
+            document.querySelectorAll('.day-btn').forEach(btn => btn.classList.remove('active'));
+            const todayBtn = document.getElementById(`btn-${currentDay}`);
+            if(todayBtn) todayBtn.classList.add('active');
+            
+            updateTitle();
+            renderSchedule();
+        });
+
+        // Filter by Day
+        function setDay(day) {
+            currentDay = day;
+            document.querySelectorAll('.day-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(`btn-${day}`).classList.add('active');
+            updateTitle();
+            renderSchedule();
+        }
+
+        // Filter by Category
+        function setCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(`cat-${cat}`).classList.add('active');
+            renderSchedule();
+        }
+
+        function updateTitle() {
+            document.getElementById('display-day').innerText = `${currentDay} SCHEDULE`;
+        }
+
+        // Render Logic
+        function renderSchedule() {
+            const container = document.getElementById('schedule-container');
+            container.innerHTML = ''; // Clear current
+
+            // Filter data
+            let filtered = scheduleData.filter(item => item.day === currentDay);
+            if (currentCategory !== 'all') {
+                filtered = filtered.filter(item => item.category === currentCategory || item.category === 'all'); // Keep the Jumu'ah pause visible
+            }
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="text-center py-12 text-gray-500 font-body">No classes scheduled for this category on ${currentDay}.</div>`;
+                return;
+            }
+
+            // Create HTML
+            filtered.forEach((item, index) => {
+                let badgeColor = "text-iron-neon border-iron-neon";
+                if(item.category === "strength") badgeColor = "text-blue-400 border-blue-400";
+                if(item.category === "cardio") badgeColor = "text-red-400 border-red-400";
+                if(item.category === "recovery") badgeColor = "text-green-400 border-green-400";
+                if(item.title.includes("PAUSE")) badgeColor = "text-gray-500 border-gray-500";
+
+                const html = `
+                    <div class="flex flex-col md:flex-row items-start md:items-center justify-between bg-iron-dark border border-iron-gray p-6 hover:border-iron-neon transition-colors group fade-enter" style="animation-delay: ${index * 0.1}s">
+                        <div class="flex items-center gap-6 mb-4 md:mb-0 w-full md:w-1/4">
+                            <div class="text-2xl font-heading font-bold text-white group-hover:text-iron-neon transition-colors">${item.time}</div>
+                        </div>
+                        <div class="w-full md:w-2/4 mb-4 md:mb-0">
+                            <h3 class="text-xl font-heading font-bold text-white uppercase tracking-wider">${item.title}</h3>
+                            <p class="text-sm text-gray-400 font-body"><i class="fa-solid fa-user-astronaut text-iron-neon mr-2"></i>${item.trainer}</p>
+                        </div>
+                        <div class="w-full md:w-1/4 flex items-center justify-between md:justify-end gap-6">
+                            <span class="text-xs font-body font-bold border px-2 py-1 uppercase tracking-widest ${badgeColor}">${item.duration}</span>
+                            <a href="classes.html" class="text-white hover:text-iron-neon transition-colors"><i class="fa-solid fa-arrow-right-long text-xl"></i></a>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += html;
+            });
+        }
+
+        // Navbar Scroll Effect & Mobile Menu
+        const navbar = document.getElementById('navbar');
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('py-1');
+                navbar.classList.remove('py-2');
+            } else {
+                navbar.classList.add('py-2');
+                navbar.classList.remove('py-1');
+            }
+        });
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+            const icon = mobileBtn.querySelector('i');
+            if(mobileMenu.classList.contains('hidden')){
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            }
+        });
+    </script>
+</body>
+</html>
